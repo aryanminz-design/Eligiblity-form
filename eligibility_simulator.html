@@ -2,948 +2,2127 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>upGrad Study Abroad — Eligibility Simulator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>upGrad Study Abroad — Eligibility &amp; Undertaking System</title>
 <style>
-  :root {
-    --bg: #F7F6F2;
-    --card: #FFFFFF;
-    --accent: #1A4FBA;
-    --accent-light: #E8EEFB;
-    --success: #0D6B3A;
-    --success-light: #E6F4ED;
-    --warn: #9A5A00;
-    --warn-light: #FEF3E2;
-    --danger: #B91C1C;
-    --danger-light: #FEE2E2;
-    --text: #1C1C1C;
-    --muted: #6B6B6B;
-    --border: #E0DDD5;
-    --radius: 10px;
-    --font: 'Segoe UI', system-ui, sans-serif;
-    --progress-color: #1A4FBA;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    background: var(--bg);
-    font-family: var(--font);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 0 0 60px;
-  }
+:root {
+  --bg:#F5F4F0; --card:#FFFFFF; --border:#E2DFD8; --border-s:#C8C4BC;
+  --accent:#1A4FBA; --accent-l:#E8EEFB; --accent-d:#1340A0;
+  --green:#0A5C32; --green-l:#E4F2EB; --green-b:#A7D8BB;
+  --amber:#7A4500; --amber-l:#FEF3E2; --amber-b:#F9C96E;
+  --red:#991B1B; --red-l:#FEE2E2; --red-b:#F5A3A3;
+  --purple:#4C1D95; --purple-l:#EDE9FE; --purple-b:#C4B5FD;
+  --text:#1A1A1A; --muted:#6B6868; --radius:10px;
+  --font:'Segoe UI',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);font-family:var(--font);color:var(--text);min-height:100vh;padding-bottom:80px}
 
-  /* HEADER */
-  .header {
-    background: var(--accent);
-    color: #fff;
-    padding: 20px 32px 18px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .header-logo {
-    font-size: 20px;
-    font-weight: 700;
-    letter-spacing: -0.5px;
-  }
-  .header-sub {
-    font-size: 13px;
-    opacity: 0.75;
-    margin-top: 2px;
-  }
+/* ════════ LOGIN ════════ */
+.login-screen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.login-logo{font-size:24px;font-weight:700;color:var(--accent);margin-bottom:4px}
+.login-sub{font-size:13px;color:var(--muted);margin-bottom:36px}
+.login-tiles{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;max-width:760px}
+.login-tile{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:28px 26px;width:220px;cursor:pointer;transition:all .15s;text-align:left}
+.login-tile:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:0 8px 20px rgba(26,79,186,.1)}
+.login-tile-icon{font-size:30px;margin-bottom:14px}
+.login-tile-title{font-size:16px;font-weight:700;margin-bottom:6px}
+.login-tile-desc{font-size:12px;color:var(--muted);line-height:1.5}
+.login-footer{margin-top:30px;font-size:11px;color:var(--muted);text-align:center;max-width:480px;line-height:1.6}
 
-  /* PROGRESS */
-  .progress-bar-wrap {
-    background: #fff;
-    border-bottom: 1px solid var(--border);
-    padding: 12px 32px;
-    display: flex;
-    align-items: center;
-    gap: 14px;
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .progress-track {
-    flex: 1;
-    height: 5px;
-    background: var(--border);
-    border-radius: 99px;
-    overflow: hidden;
-  }
-  .progress-fill {
-    height: 100%;
-    background: var(--progress-color);
-    border-radius: 99px;
-    transition: width 0.4s ease;
-  }
-  .progress-label {
-    font-size: 12px;
-    color: var(--muted);
-    min-width: 80px;
-    text-align: right;
-  }
+/* ════════ HEADER ════════ */
+.hdr{background:var(--accent);color:#fff;padding:16px 28px;display:flex;align-items:center;justify-content:space-between}
+.hdr-title{font-size:17px;font-weight:700;letter-spacing:-.3px}
+.hdr-sub{font-size:11.5px;opacity:.75;margin-top:1px}
+.hdr-right{display:flex;align-items:center;gap:14px}
+.role-pill{font-size:11px;font-weight:600;padding:5px 12px;border-radius:20px;background:rgba(255,255,255,.18)}
+.logout-btn{font-size:12px;color:#fff;opacity:.8;cursor:pointer;text-decoration:underline;background:none;border:none}
+.logout-btn:hover{opacity:1}
 
-  /* CARD */
-  .card-wrap {
-    max-width: 680px;
-    margin: 32px auto 0;
-    padding: 0 16px;
-  }
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 32px 36px 28px;
-    animation: fadeUp 0.25s ease;
-  }
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .section-tag {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent);
-    background: var(--accent-light);
-    border-radius: 4px;
-    padding: 3px 9px;
-    margin-bottom: 14px;
-  }
-  .q-num {
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 6px;
-  }
-  .q-text {
-    font-size: 18px;
-    font-weight: 600;
-    line-height: 1.4;
-    margin-bottom: 6px;
-  }
-  .q-hint {
-    font-size: 13px;
-    color: var(--muted);
-    margin-bottom: 22px;
-    line-height: 1.5;
-  }
+/* ════════ SECTION TABS / PROGRESS ════════ */
+.sec-nav{background:#fff;border-bottom:1px solid var(--border);padding:0 24px;display:flex;gap:0;overflow-x:auto;position:sticky;top:0;z-index:20}
+.sec-tab{padding:13px 16px;font-size:11.5px;font-weight:600;cursor:pointer;border:none;border-bottom:2.5px solid transparent;color:var(--muted);background:none;white-space:nowrap;transition:color .15s,border-color .15s}
+.sec-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.sec-tab.done{color:var(--green)}
+.sec-tab.done::after{content:'✓';margin-left:4px;font-size:9px}
 
-  /* OPTIONS */
-  .options { display: flex; flex-direction: column; gap: 10px; }
-  .opt {
-    display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 13px 16px;
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s;
-    user-select: none;
-  }
-  .opt:hover { border-color: var(--accent); background: var(--accent-light); }
-  .opt.selected { border-color: var(--accent); background: var(--accent-light); }
-  .opt-dot {
-    width: 18px;
-    height: 18px;
-    border-radius: 50%;
-    border: 2px solid var(--border);
-    flex-shrink: 0;
-    margin-top: 1px;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .opt.selected .opt-dot {
-    border-color: var(--accent);
-    background: var(--accent);
-  }
-  .opt-label { font-size: 15px; line-height: 1.4; }
-  .opt-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.prog-row{background:#fff;border-bottom:1px solid var(--border);padding:7px 28px;display:flex;align-items:center;gap:12px}
+.prog-track{flex:1;height:4px;background:var(--border);border-radius:99px;overflow:hidden}
+.prog-fill{height:100%;background:var(--accent);border-radius:99px;transition:width .4s}
+.prog-label{font-size:10.5px;color:var(--muted);min-width:100px;text-align:right}
 
-  /* TEXT INPUT */
-  .text-input {
-    width: 100%;
-    border: 1.5px solid var(--border);
-    border-radius: 8px;
-    padding: 12px 14px;
-    font-size: 15px;
-    font-family: var(--font);
-    color: var(--text);
-    background: #fafafa;
-    outline: none;
-    transition: border-color 0.15s;
-    margin-bottom: 4px;
-  }
-  .text-input:focus { border-color: var(--accent); background: #fff; }
+/* ════════ MAIN ════════ */
+.main{max-width:760px;margin:24px auto 0;padding:0 16px;display:flex;gap:18px;align-items:flex-start}
+.main-col{flex:1;min-width:0}
 
-  /* ACTIONS */
-  .actions {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 26px;
-    padding-top: 20px;
-    border-top: 1px solid var(--border);
-  }
-  .btn {
-    padding: 11px 24px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    transition: background 0.15s, opacity 0.15s;
-  }
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { background: #1340A0; }
-  .btn-primary:disabled { opacity: 0.4; cursor: not-allowed; }
-  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--border); }
-  .btn-ghost:hover { background: var(--bg); }
+.sec-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:26px 30px 22px;display:none;animation:fu .2s ease}
+.sec-card.visible{display:block}
+@keyframes fu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 
-  /* INLINE FLAG / NOTE */
-  .inline-note {
-    display: flex;
-    gap: 10px;
-    align-items: flex-start;
-    padding: 12px 14px;
-    border-radius: 8px;
-    font-size: 13px;
-    line-height: 1.5;
-    margin-top: 14px;
-  }
-  .inline-note.warn { background: var(--warn-light); color: var(--warn); }
-  .inline-note.danger { background: var(--danger-light); color: var(--danger); }
-  .inline-note.success { background: var(--success-light); color: var(--success); }
-  .inline-note .icon { font-size: 16px; flex-shrink: 0; margin-top: 1px; }
+.sec-header{margin-bottom:22px;padding-bottom:14px;border-bottom:1px solid var(--border)}
+.sec-eyebrow{font-size:10.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);background:var(--accent-l);border-radius:4px;padding:3px 9px;display:inline-block;margin-bottom:9px}
+.sec-title{font-size:19px;font-weight:700;margin-bottom:4px}
+.sec-desc{font-size:12.5px;color:var(--muted);line-height:1.5}
 
-  /* RESULT CARD */
-  .result-card {
-    border-radius: var(--radius);
-    padding: 32px 36px;
-    margin-top: 0;
-  }
-  .result-card.happy { background: var(--success-light); border: 1.5px solid #A7D8BB; }
-  .result-card.undertaking { background: var(--warn-light); border: 1.5px solid #F9C96E; }
-  .result-card.ineligible { background: var(--danger-light); border: 1.5px solid #F5A3A3; }
-  .result-headline {
-    font-size: 22px;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-  .result-card.happy .result-headline { color: var(--success); }
-  .result-card.undertaking .result-headline { color: var(--warn); }
-  .result-card.ineligible .result-headline { color: var(--danger); }
-  .result-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; line-height: 1.6; }
-  .result-section-title {
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.07em;
-    color: var(--muted);
-    margin: 18px 0 8px;
-  }
-  .result-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
-  .result-list li {
-    display: flex;
-    gap: 9px;
-    align-items: flex-start;
-    font-size: 14px;
-    line-height: 1.5;
-  }
-  .result-list .bullet {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 6px;
-  }
-  .happy .bullet { background: var(--success); }
-  .undertaking .bullet { background: var(--warn); }
-  .ineligible .bullet { background: var(--danger); }
-  .restart-btn {
-    margin-top: 24px;
-    padding: 12px 28px;
-    border-radius: 8px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    border: none;
-    background: var(--accent);
-    color: #fff;
-  }
-  .restart-btn:hover { background: #1340A0; }
+.q-block{margin-bottom:20px;position:relative}
+.q-block.hidden{display:none}
+.q-label-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:5px}
+.skip-btn{font-size:10.5px;color:var(--muted);background:none;border:1px solid var(--border);border-radius:14px;padding:3px 10px;cursor:pointer;white-space:nowrap;flex-shrink:0}
+.skip-btn:hover{background:var(--bg);color:var(--text)}
+.skip-btn.skipped{background:var(--amber-l);color:var(--amber);border-color:var(--amber-b)}
+.q-label{font-size:13px;font-weight:600;line-height:1.4}
+.q-num{font-size:10.5px;color:var(--accent);font-weight:700;margin-bottom:3px}
+.q-hint{font-size:11.5px;color:var(--muted);margin-bottom:8px;line-height:1.5}
 
-  /* TRAIL */
-  .trail-toggle {
-    font-size: 13px;
-    color: var(--accent);
-    cursor: pointer;
-    text-decoration: underline;
-    margin-top: 20px;
-    display: inline-block;
-  }
-  #trail { display: none; margin-top: 12px; }
-  #trail.open { display: block; }
-  .trail-item {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 13px;
-    padding: 7px 0;
-    border-bottom: 1px solid var(--border);
-    line-height: 1.4;
-  }
-  .trail-item:last-child { border-bottom: none; }
-  .trail-q { color: var(--muted); min-width: 50px; }
-  .trail-a { font-weight: 500; color: var(--text); }
+/* undertaking tag (counsellor view) */
+.ut-tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:var(--amber-l);color:var(--amber);white-space:nowrap;display:none;align-items:center;gap:3px}
+.ut-tag.show{display:inline-flex}
+.ut-tag.danger{background:var(--red-l);color:var(--red)}
 
-  .badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .badge {
-    font-size: 12px;
-    font-weight: 600;
-    padding: 4px 10px;
-    border-radius: 20px;
-  }
-  .badge.u { background: #FEF3E2; color: var(--warn); }
-  .badge.i { background: #FEE2E2; color: var(--danger); }
-  .badge.h { background: #E6F4ED; color: var(--success); }
+/* OPTIONS */
+.opts{display:flex;flex-direction:column;gap:7px}
+.opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color .12s,background .12s;user-select:none}
+.opt:hover{border-color:var(--accent);background:var(--accent-l)}
+.opt.sel{border-color:var(--accent);background:var(--accent-l)}
+.opt-dot{width:16px;height:16px;border-radius:50%;border:2px solid var(--border-s);flex-shrink:0;margin-top:1px;transition:all .12s}
+.opt.sel .opt-dot{border-color:var(--accent);background:var(--accent)}
+.opt-label{font-size:13.5px;line-height:1.4}
+.opt-sub{font-size:11px;color:var(--muted);margin-top:1px}
+
+.chk-opts{display:flex;flex-direction:column;gap:7px}
+.chk-opt{display:flex;align-items:flex-start;gap:10px;padding:10px 13px;border:1.5px solid var(--border);border-radius:8px;cursor:pointer;transition:border-color .12s,background .12s;user-select:none}
+.chk-opt:hover{border-color:var(--accent);background:var(--accent-l)}
+.chk-opt.sel{border-color:var(--accent);background:var(--accent-l)}
+.chk-box{width:16px;height:16px;border-radius:4px;border:2px solid var(--border-s);flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;transition:all .12s}
+.chk-opt.sel .chk-box{border-color:var(--accent);background:var(--accent)}
+.chk-tick{color:#fff;font-size:10px;font-weight:700;display:none}
+.chk-opt.sel .chk-tick{display:block}
+
+.field{width:100%;border:1.5px solid var(--border);border-radius:8px;padding:10px 13px;font-size:13.5px;font-family:var(--font);color:var(--text);background:#fafafa;outline:none;transition:border-color .12s}
+.field:focus{border-color:var(--accent);background:#fff}
+.field-row{display:flex;gap:8px;align-items:center}
+.unit-toggle{padding:8px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;background:#fff;color:var(--accent)}
+.unit-toggle.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.score-zone{margin-top:6px;padding:7px 11px;border-radius:7px;font-size:11.5px;font-weight:600;display:none}
+.zone-green{background:var(--green-l);color:var(--green);display:block}
+.zone-amber{background:var(--amber-l);color:var(--amber);display:block}
+.zone-red{background:var(--red-l);color:var(--red);display:block}
+
+/* file upload */
+.upload-box{border:1.5px dashed var(--border-s);border-radius:8px;padding:12px 14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:all .12s;margin-top:6px}
+.upload-box:hover{border-color:var(--accent);background:var(--accent-l)}
+.upload-box.has-file{border-style:solid;border-color:var(--green-b);background:var(--green-l)}
+.upload-icon{font-size:18px}
+.upload-text{font-size:12px;color:var(--muted);flex:1}
+.upload-box.has-file .upload-text{color:var(--green);font-weight:600}
+.upload-box.pending{border-color:var(--amber-b);background:var(--amber-l);cursor:default}
+.upload-box.pending .upload-text{color:var(--amber)}
+.upload-status{font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px}
+.upload-status.correct{background:var(--green-l);color:var(--green)}
+.upload-status.faulty{background:var(--red-l);color:var(--red)}
+.upload-status.pending-review{background:var(--amber-l);color:var(--amber)}
+
+/* toggle switch */
+.toggle-wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 15px;border:1.5px solid var(--border);border-radius:8px;margin-bottom:7px}
+.toggle-wrap.on{border-color:var(--green);background:var(--green-l)}
+.toggle-label{font-size:12.5px;font-weight:500;flex:1;line-height:1.4}
+.toggle-sub{font-size:10.5px;color:var(--muted);margin-top:2px}
+.toggle-na{font-size:10.5px;color:var(--muted);background:var(--bg);border-radius:4px;padding:2px 7px}
+.t-switch{width:42px;height:23px;border-radius:99px;background:var(--border-s);cursor:pointer;position:relative;flex-shrink:0;margin-left:12px;transition:background .2s}
+.t-switch.on{background:var(--green)}
+.t-knob{position:absolute;top:3px;left:3px;width:17px;height:17px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.t-switch.on .t-knob{left:22px}
+
+.note{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border-radius:8px;font-size:12px;line-height:1.5;margin-top:7px}
+.note.warn{background:var(--amber-l);color:var(--amber)}
+.note.danger{background:var(--red-l);color:var(--red)}
+.note.ok{background:var(--green-l);color:var(--green)}
+.note.info{background:var(--purple-l);color:var(--purple)}
+.note-icon{font-size:14px;flex-shrink:0;margin-top:1px}
+
+.blocker{background:var(--red-l);border:1.5px solid var(--red-b);border-radius:8px;padding:16px 18px;text-align:center;margin:14px 0}
+.blocker-title{font-size:15px;font-weight:700;color:var(--red);margin-bottom:5px}
+.blocker-body{font-size:12.5px;color:var(--red);line-height:1.5}
+
+.ps-banner{background:var(--purple-l);border:1px solid var(--purple-b);border-radius:8px;padding:11px 15px;margin-bottom:18px}
+.ps-banner-title{font-size:11px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.ps-banner-body{font-size:11.5px;color:var(--purple);line-height:1.5}
+
+.q-divider{border:none;border-top:1px solid var(--border);margin:18px 0}
+
+.sec-actions{display:flex;justify-content:space-between;align-items:center;margin-top:26px;padding-top:18px;border-top:1px solid var(--border)}
+.btn{padding:10px 22px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;transition:all .15s}
+.btn-primary{background:var(--accent);color:#fff}.btn-primary:hover{background:var(--accent-d)}
+.btn-primary:disabled{opacity:.35;cursor:not-allowed}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}.btn-ghost:hover{background:var(--bg)}
+.btn-sm{padding:6px 14px;font-size:12px}
+
+/* ════════ VALIDATOR SIDEBAR ════════ */
+.validator-sidebar{width:300px;flex-shrink:0;background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px;position:sticky;top:90px;max-height:calc(100vh - 110px);overflow-y:auto}
+.vs-title{font-size:13px;font-weight:700;margin-bottom:3px;color:var(--purple)}
+.vs-sub{font-size:11px;color:var(--muted);margin-bottom:16px;line-height:1.5}
+.vs-section-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:16px 0 8px}
+.vs-section-title:first-of-type{margin-top:0}
+.doc-review-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--border);font-size:11.5px}
+.doc-review-row:last-child{border-bottom:none}
+.doc-review-name{flex:1;line-height:1.4}
+.doc-review-btns{display:flex;gap:4px}
+.dr-btn{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;border:1px solid var(--border);background:#fff;cursor:pointer}
+.dr-btn.correct.active{background:var(--green);color:#fff;border-color:var(--green)}
+.dr-btn.faulty.active{background:var(--red);color:#fff;border-color:var(--red)}
+.manual-trigger-row{display:flex;align-items:flex-start;gap:8px;padding:8px 0;border-bottom:0.5px solid var(--border)}
+.manual-trigger-row:last-child{border-bottom:none}
+.mt-chk{width:15px;height:15px;margin-top:2px;cursor:pointer;flex-shrink:0}
+.mt-label{font-size:11.5px;line-height:1.5}
+.mt-label .mt-sub{font-size:10px;color:var(--muted);display:block;margin-top:1px}
+.case-note-area{width:100%;border:1.5px solid var(--border);border-radius:7px;padding:9px 11px;font-size:11.5px;font-family:var(--font);min-height:70px;resize:vertical;outline:none}
+.case-note-area:focus{border-color:var(--purple)}
+.vs-empty{font-size:11.5px;color:var(--muted);text-align:center;padding:20px 0;line-height:1.6}
+
+/* ════════ RESULT / SUMMARY ════════ */
+.result-wrap{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:30px;display:none}
+.result-wrap.visible{display:block}
+.result-head{font-size:22px;font-weight:700;margin-bottom:8px}
+.result-sub{font-size:13px;color:var(--muted);margin-bottom:22px;line-height:1.6}
+.result-sect-title{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:18px 0 8px}
+.badge-wrap{display:flex;flex-wrap:wrap;gap:7px}
+.badge{font-size:11.5px;font-weight:600;padding:5px 11px;border-radius:20px}
+.badge.g{background:var(--green-l);color:var(--green)}
+.badge.a{background:var(--amber-l);color:var(--amber)}
+.badge.r{background:var(--red-l);color:var(--red)}
+.badge.p{background:var(--purple-l);color:var(--purple)}
+.restart-btn{margin-top:22px;padding:11px 26px;border-radius:8px;font-size:13.5px;font-weight:600;cursor:pointer;border:none;background:var(--accent);color:#fff}
+
+/* ════════ LEARNER SINGLE PAGE ════════ */
+.learner-field-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:0.5px solid var(--border)}
+.learner-field-row:last-child{border-bottom:none}
+.lf-label{font-size:12.5px;font-weight:600;min-width:170px;flex-shrink:0;line-height:1.4}
+.lf-value{flex:1}
+.lf-input{width:100%;border:1.5px solid var(--border);border-radius:7px;padding:7px 10px;font-size:13px;font-family:var(--font);background:#fff}
+
+/* ════════ MODAL / POPUP ════════ */
+.modal-overlay{position:fixed;inset:0;background:rgba(20,18,15,.55);display:none;align-items:center;justify-content:center;z-index:100;padding:20px}
+.modal-overlay.visible{display:flex}
+.modal-box{background:#fff;border-radius:14px;max-width:560px;width:100%;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.modal-head{padding:20px 24px 14px;border-bottom:1px solid var(--border)}
+.modal-eyebrow{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--amber);background:var(--amber-l);border-radius:4px;padding:3px 9px;display:inline-block;margin-bottom:8px}
+.modal-title{font-size:16px;font-weight:700}
+.modal-body{padding:18px 24px;overflow-y:auto;font-size:12.5px;line-height:1.7;color:var(--text);white-space:pre-line;flex:1}
+.modal-foot{padding:16px 24px;border-top:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.modal-chk-row{display:flex;align-items:center;gap:8px;font-size:12px}
+.modal-input-row{padding:0 24px 18px}
+.modal-input-row label{font-size:12px;font-weight:600;display:block;margin-bottom:6px}
+
+/* ════════ DOC PREVIEW ════════ */
+.doc-preview{background:#fff;border:1px solid var(--border);border-radius:8px;padding:30px 34px;font-size:12px;line-height:1.7;color:var(--text);max-height:560px;overflow-y:auto}
+.doc-preview h3{font-size:14px;margin:18px 0 6px;color:var(--accent)}
+.doc-preview .dp-divider{border:none;border-top:1px dashed var(--border-s);margin:14px 0}
+.doc-preview .dp-header{text-align:center;margin-bottom:18px;padding-bottom:14px;border-bottom:2px solid var(--accent)}
+.doc-preview .dp-header h2{font-size:17px;color:var(--accent)}
 </style>
 </head>
 <body>
+<!-- ═══════════════════ LOGIN SCREEN ═══════════════════ -->
+<div class="login-screen" id="login-screen">
+  <div class="login-logo">upGrad Study Abroad</div>
+  <div class="login-sub">Eligibility &amp; Undertaking System — select your role to continue</div>
+  <div class="login-tiles">
+    <div class="login-tile" onclick="loginAs('counsellor')">
+      <div class="login-tile-icon">🧑‍💼</div>
+      <div class="login-tile-title">Counsellor</div>
+      <div class="login-tile-desc">Run the eligibility intake with a learner. Fills all sections, sees auto-triggered undertaking tags.</div>
+    </div>
+    <div class="login-tile" onclick="loginAs('validator')">
+      <div class="login-tile-icon">🛡️</div>
+      <div class="login-tile-title">Validator</div>
+      <div class="login-tile-desc">Backend admin role. Reviews uploaded documents and applies manual case-specific undertakings.</div>
+    </div>
+    <div class="login-tile" onclick="loginAs('learner')">
+      <div class="login-tile-icon">🎓</div>
+      <div class="login-tile-title">Learner</div>
+      <div class="login-tile-desc">Review the pre-filled case, edit if needed, and submit with undertaking acknowledgements.</div>
+    </div>
+  </div>
+  <div class="login-footer">This is a simulation tool — no real authentication, documents, or emails are processed. All data stays in this browser session only.</div>
+</div>
 
-<div class="header">
+<!-- ═══════════════════ MAIN APP (hidden until login) ═══════════════════ -->
+<div id="app-shell" style="display:none">
+
+<div class="hdr">
   <div>
-    <div class="header-logo">upGrad Study Abroad</div>
-    <div class="header-sub">Pre-Sales Eligibility Simulator — All scenarios mapped</div>
+    <div class="hdr-title">upGrad Study Abroad</div>
+    <div class="hdr-sub" id="hdr-context">Pre-Sales Eligibility &amp; Undertaking System</div>
+  </div>
+  <div class="hdr-right">
+    <span class="role-pill" id="role-pill">Counsellor</span>
+    <button class="logout-btn" onclick="logout()">Switch role</button>
   </div>
 </div>
 
-<div class="progress-bar-wrap">
-  <div class="progress-track"><div class="progress-fill" id="pbar" style="width:0%"></div></div>
-  <div class="progress-label" id="plabel">Step 0 of 20</div>
+<div class="sec-nav" id="sec-nav">
+  <button class="sec-tab active" id="tab-A" onclick="goTab('A')">A · Personal</button>
+  <button class="sec-tab" id="tab-B" onclick="goTab('B')">B · Academic</button>
+  <button class="sec-tab" id="tab-C" onclick="goTab('C')">C · Country checks</button>
+  <button class="sec-tab" id="tab-D" onclick="goTab('D')">D · PG profile</button>
+  <button class="sec-tab" id="tab-E" onclick="goTab('E')">E · Financial &amp; visa</button>
+  <button class="sec-tab" id="tab-F" onclick="goTab('F')">F · Clarification</button>
 </div>
 
-<div class="card-wrap">
-  <div class="card" id="main-card"></div>
+<div class="prog-row">
+  <div class="prog-track"><div class="prog-fill" id="prog" style="width:0%"></div></div>
+  <div class="prog-label" id="prog-label">Section 1 of 6</div>
+</div>
+
+<div class="main" id="main-layout">
+<div class="main-col" id="main-col">
+<!-- SECTIONS A-F INJECTED HERE -->
+</div>
+<!-- VALIDATOR SIDEBAR INJECTED HERE (validator role only) -->
+</div><!-- /main -->
+
+</div><!-- /app-shell -->
+
+<!-- ═══════════════════ MODALS ═══════════════════ -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal-box" id="modal-box"></div>
 </div>
 
 <script>
-// ─────────────────────────────────────────────
-// DATA: all questions and routing logic
-// ─────────────────────────────────────────────
-const TOTAL_STEPS = 20;
+// ════════════════════════════════════════════════════════════
+// ROLE / LOGIN
+// ════════════════════════════════════════════════════════════
+let currentRole = null;
 
-const questions = [
+function loginAs(role) {
+  currentRole = role;
+  document.getElementById('login-screen').style.display = 'none';
+  document.getElementById('app-shell').style.display = 'block';
 
-  // Q1 – Name
-  {
-    id: 'q1', section: 'Learner Identity', num: 'Q1–Q2',
-    text: 'What is the learner\'s full name?',
-    hint: 'Enter first and last name for the simulation.',
-    type: 'text', placeholder: 'e.g. Rahul Sharma',
-    storeAs: 'name',
-    next: () => 'q3'
-  },
+  const pillNames = {counsellor:'Counsellor',validator:'Validator',learner:'Learner'};
+  document.getElementById('role-pill').textContent = pillNames[role];
 
-  // Q3 – DOB / Age
-  {
-    id: 'q3', section: 'Basic Eligibility', num: 'Q3',
-    text: 'What is the learner\'s age group?',
-    hint: 'Age determines guardian requirements and visa risk assessment.',
-    type: 'options',
-    options: [
-      { label: 'Below 18', sub: 'Minor — requires legal guardian undertaking', value: 'below18' },
-      { label: '18 to 40', sub: 'Standard range — no age-related undertaking', value: '18to40' },
-      { label: 'Above 40 (applying for Masters)', sub: 'Visa undertaking required due to loan risk', value: 'above40' },
-    ],
-    note: (v) => {
-      if (v === 'below18') return { type: 'warn', text: 'Undertaking with legal guardian in CC will be required.' };
-      if (v === 'above40') return { type: 'warn', text: 'Age above 40 for Masters: Visa undertaking required. Post-sales team will flag for loan eligibility.' };
-      return null;
-    },
-    storeAs: 'age',
-    next: () => 'q4'
-  },
-
-  // Q4 – Intended Degree
-  {
-    id: 'q4', section: 'Basic Eligibility', num: 'Q4',
-    text: 'What is the intended degree level?',
-    hint: 'This determines the eligibility path — UG or PG checks differ.',
-    type: 'options',
-    options: [
-      { label: 'UG (Undergraduate / Bachelors)', value: 'UG' },
-      { label: 'PG (Postgraduate / Masters)', value: 'PG' },
-    ],
-    storeAs: 'degree',
-    next: () => 'q4_1'
-  },
-
-  // Q4.1 – Country
-  {
-    id: 'q4_1', section: 'Basic Eligibility', num: 'Q4.1',
-    text: 'Which country is the learner targeting?',
-    hint: 'Country selection activates specific checks (German GPA, Anabin, Australia ITR etc.)',
-    type: 'options',
-    options: [
-      { label: 'Australia', value: 'australia' },
-      { label: 'Germany', value: 'germany' },
-      { label: 'France / Finland / Other Europe', value: 'europe' },
-      { label: 'USA', value: 'usa' },
-    ],
-    storeAs: 'country',
-    next: () => 'q5'
-  },
-
-  // Q5 – 10th score
-  {
-    id: 'q5', section: 'Academic Background', num: 'Q5',
-    text: '10th marksheet — what is the score?',
-    hint: 'Enter percentage or CGPA. This is a mandatory document across all programs.',
-    type: 'options',
-    options: [
-      { label: '75% or above (CGPA 7.5+)', value: 'high10' },
-      { label: '60–74% (CGPA 6–7.4)', value: 'mid10' },
-      { label: 'Below 60% (CGPA below 6)', value: 'low10' },
-    ],
-    storeAs: 'score10',
-    next: () => 'q6'
-  },
-
-  // Q6 – 12th completion
-  {
-    id: 'q6', section: 'Academic Background', num: 'Q6',
-    text: 'Has the learner completed 12th standard?',
-    hint: 'Diploma-only or currently pursuing will require a commitment undertaking.',
-    type: 'options',
-    options: [
-      { label: 'Yes — 12th completed', value: 'yes12' },
-      { label: 'Diploma only (no 12th)', sub: 'Undertaking for Bachelor\'s enrollment criteria', value: 'diploma' },
-      { label: 'Diploma + 12th both completed', value: 'diploma12' },
-      { label: 'No — still pursuing 12th', sub: 'Undertaking for Class 12 eligibility after results', value: 'pursuing12' },
-    ],
-    note: (v) => {
-      if (v === 'diploma') return { type: 'warn', text: 'Undertaking needed: learner commits to meet Bachelor\'s enrollment criteria.' };
-      if (v === 'pursuing12') return { type: 'warn', text: '12th Pursuing Undertaking required. If age also below 18, a combined undertaking applies.' };
-      return null;
-    },
-    storeAs: 'twelfth',
-    next: (answers) => answers.twelfth === 'pursuing12' ? 'q7' : 'q6_1'
-  },
-
-  // Q6.1 – 12th score
-  {
-    id: 'q6_1', section: 'Academic Background', num: 'Q6.1',
-    text: 'What is the 12th percentage / CGPA?',
-    hint: 'Above 65% is the happy flow. 50–65% is borderline. Below 50% is a flag.',
-    type: 'options',
-    options: [
-      { label: 'Above 65%', sub: 'Happy flow — proceed', value: 'above65' },
-      { label: '50% to 65%', sub: 'Borderline — may need counselling', value: '50to65' },
-      { label: 'Below 50%', sub: 'Red flag — most universities will not accept', value: 'below50' },
-    ],
-    note: (v) => {
-      if (v === 'below50') return { type: 'danger', text: 'Score below 50% is a significant risk. Most articulation pathway universities will not accept. Discuss with learner.' };
-      if (v === '50to65') return { type: 'warn', text: 'Borderline score. Proceed with caution — verify specific university cutoff.' };
-      return null;
-    },
-    storeAs: 'score12',
-    next: () => 'q6_2'
-  },
-
-  // Q6.2 – Marksheet available?
-  {
-    id: 'q6_2', section: 'Academic Background', num: 'Q6.2',
-    text: 'Is the 12th marksheet available right now?',
-    hint: 'If not available, a document submission undertaking will be required.',
-    type: 'options',
-    options: [
-      { label: 'Yes — available', value: 'avail12' },
-      { label: 'No — not available yet', sub: 'Undertaking for pending documents', value: 'notavail12' },
-    ],
-    note: (v) => v === 'notavail12' ? { type: 'warn', text: 'Document Submission Undertaking required.' } : null,
-    storeAs: 'marksheet12',
-    next: () => 'q6_3'
-  },
-
-  // Q6.3 – Language medium
-  {
-    id: 'q6_3', section: 'Academic Background', num: 'Q6.3',
-    text: 'What was the language medium of 12th education?',
-    hint: 'English medium is the happy flow. Other languages require a language undertaking.',
-    type: 'options',
-    options: [
-      { label: 'English medium', value: 'english' },
-      { label: 'Other language medium', sub: 'Undertaking for English proficiency', value: 'other_lang' },
-    ],
-    note: (v) => v === 'other_lang' ? { type: 'warn', text: 'Language medium undertaking required. Learner must demonstrate English proficiency.' } : null,
-    storeAs: 'medium',
-    next: () => 'q7'
-  },
-
-  // Q7 – Academic/professional gap
-  {
-    id: 'q7', section: 'Gap & Graduation', num: 'Q7',
-    text: 'Is there any academic or professional gap in the learner\'s history?',
-    hint: 'Any unexplained gap between studies or jobs needs a justification undertaking.',
-    type: 'options',
-    options: [
-      { label: 'No gap', sub: 'Continuous education/employment timeline', value: 'nogap' },
-      { label: 'Yes — there is a gap', sub: 'Gap justification undertaking will be required', value: 'gap' },
-    ],
-    note: (v) => v === 'gap' ? { type: 'warn', text: 'Gap Justification Undertaking required. Learner must explain the gap in writing.' } : null,
-    storeAs: 'gap',
-    next: (a) => a.country === 'australia' ? 'q8' : 'q9'
-  },
-
-  // Q8 – Australia ITR (only if Australia)
-  {
-    id: 'q8', section: 'Country-Specific Check', num: 'Q8',
-    text: 'Australia: Does the family have ITR of ₹15L+ for the last 3 years (from blood relations)?',
-    hint: 'This is mandatory for Australian university applications. Must be from the same blood relation.',
-    type: 'options',
-    options: [
-      { label: 'Yes — ITR documents available', value: 'itr_yes' },
-      { label: 'No / Partial', sub: 'Share relevant ITR docs + undertaking', value: 'itr_no' },
-    ],
-    note: (v) => v === 'itr_no' ? { type: 'warn', text: 'ITR requirement not met. Please share all available ITR documents and an undertaking.' } : null,
-    storeAs: 'itr',
-    next: () => 'q9'
-  },
-
-  // Q9 – Pursuing graduation?
-  {
-    id: 'q9', section: 'Graduation Details', num: 'Q9',
-    text: 'Is the learner currently pursuing graduation (UG)?',
-    hint: 'Select YES if still in college. Select NO only if graduation is 100% complete.',
-    type: 'options',
-    options: [
-      { label: 'Yes — still pursuing graduation', sub: 'IIIT-B / IMT / PWC Pursuing Undertaking required', value: 'pursuing_grad' },
-      { label: 'No — graduation is fully completed', value: 'grad_done' },
-    ],
-    note: (v) => v === 'pursuing_grad' ? { type: 'warn', text: 'Pursuing Undertaking required. Learner commits that current marks will be maintained or improved.' } : null,
-    storeAs: 'grad_status',
-    next: () => 'q9_1'
-  },
-
-  // Q9.1 – Degree name / duration
-  {
-    id: 'q9_1', section: 'Graduation Details', num: 'Q9.1–9.3',
-    text: 'What is the graduation degree type and duration?',
-    hint: 'This determines whether the degree meets articulation pathway requirements.',
-    type: 'options',
-    options: [
-      { label: '3-year degree (BSc, BCom, BA etc.)', value: 'grad3' },
-      { label: '4-year degree (BTech, BE, BCA etc.)', value: 'grad4' },
-      { label: '5-year integrated degree', value: 'grad5' },
-    ],
-    storeAs: 'grad_type',
-    next: () => 'q9_4'
-  },
-
-  // Q9.4 – Semester marksheets
-  {
-    id: 'q9_4', section: 'Graduation Details', num: 'Q9.4',
-    text: 'Are all individual semester marksheets available?',
-    hint: 'If any semester marksheet is missing, a document submission undertaking is needed.',
-    type: 'options',
-    options: [
-      { label: 'Yes — all semesters available', value: 'sem_yes' },
-      { label: 'No — some are missing', sub: 'Docs submission / backlog undertaking', value: 'sem_no' },
-    ],
-    note: (v) => v === 'sem_no' ? { type: 'warn', text: 'Document Submission / Backlog Undertaking required. Diploma + Grad track applies.' } : null,
-    storeAs: 'sem_sheets',
-    next: () => 'q13'
-  },
-
-  // Q13 – NAAC
-  {
-    id: 'q13', section: 'University Accreditation', num: 'Q13',
-    text: 'What is the NAAC accreditation grade of the learner\'s graduation university?',
-    hint: 'University must be NAAC A or A+. Below A is an instant ineligibility flag.',
-    type: 'options',
-    options: [
-      { label: 'A++ or A+', sub: 'Happy flow', value: 'naac_aplus' },
-      { label: 'A', sub: 'Happy flow', value: 'naac_a' },
-      { label: 'Below A (B, C etc.)', sub: 'Ineligible — rejected', value: 'naac_below' },
-      { label: 'Not available / Unknown', sub: 'Ineligible — rejected', value: 'naac_unknown' },
-    ],
-    note: (v) => {
-      if (v === 'naac_below' || v === 'naac_unknown') return { type: 'danger', text: 'NAAC below A or unknown — learner is INELIGIBLE. This is a hard stop.' };
-      return null;
-    },
-    storeAs: 'naac',
-    ineligibleIf: (v) => v === 'naac_below' || v === 'naac_unknown',
-    next: () => 'q14'
-  },
-
-  // Q14 – Pursuing Masters?
-  {
-    id: 'q14', section: 'Post-Graduate Check', num: 'Q14',
-    text: 'Is the learner currently pursuing or has completed a Master\'s degree?',
-    hint: 'A Masters holder cannot apply for another Masters under most articulation programs.',
-    type: 'options',
-    options: [
-      { label: 'No Masters — never pursued', sub: 'Happy flow for PG applicants', value: 'no_masters' },
-      { label: 'Currently pursuing Masters', sub: 'Share available marksheets', value: 'pursuing_masters' },
-      { label: 'Masters fully completed', sub: 'Cannot pursue another Masters', value: 'masters_done' },
-    ],
-    note: (v) => {
-      if (v === 'masters_done') return { type: 'danger', text: 'Learner has already completed Masters — cannot pursue another Masters degree. Ineligible for PG pathway.' };
-      if (v === 'pursuing_masters') return { type: 'warn', text: 'Share all available Masters marksheets immediately.' };
-      return null;
-    },
-    storeAs: 'masters',
-    ineligibleIf: (v, a) => v === 'masters_done' && a.degree === 'PG',
-    next: () => 'q15'
-  },
-
-  // Q15 – PhD holder
-  {
-    id: 'q15', section: 'Post-Graduate Check', num: 'Q15',
-    text: 'Is the learner a PhD holder?',
-    hint: 'A PhD holder cannot pursue a Masters degree. This is a hard ineligibility rule.',
-    type: 'options',
-    options: [
-      { label: 'No — not a PhD holder', value: 'no_phd' },
-      { label: 'Yes — PhD completed', sub: 'Cannot pursue Masters — ineligible', value: 'phd' },
-    ],
-    note: (v) => v === 'phd' ? { type: 'danger', text: 'PhD holder cannot be enrolled in a Masters pathway. Hard stop.' } : null,
-    storeAs: 'phd',
-    ineligibleIf: (v) => v === 'phd',
-    next: () => 'q16'
-  },
-
-  // Q16 – PG gap
-  {
-    id: 'q16', section: 'Work Experience', num: 'Q16',
-    text: 'Is there any gap between graduation and the current date / job?',
-    hint: 'Any unaccounted gap in the post-graduation period needs documentation.',
-    type: 'options',
-    options: [
-      { label: 'No gap — continuous employment or study', value: 'no_pg_gap' },
-      { label: 'Yes — gap exists', sub: 'Gap justification undertaking required', value: 'pg_gap' },
-    ],
-    note: (v) => v === 'pg_gap' ? { type: 'warn', text: 'Gap Justification Undertaking required for post-graduation period.' } : null,
-    storeAs: 'pg_gap',
-    next: () => 'q16_1'
-  },
-
-  // Q16.1 – Work experience
-  {
-    id: 'q16_1', section: 'Work Experience', num: 'Q16.1',
-    text: 'Does the learner have relevant work experience (CV with timeline)?',
-    hint: 'Upload CV with education and employment timeline. Some programs require minimum experience.',
-    type: 'options',
-    options: [
-      { label: 'Yes — CV with full timeline available', value: 'exp_yes' },
-      { label: 'No / Limited experience', sub: 'Work experience undertaking may apply', value: 'exp_no' },
-    ],
-    note: (v) => v === 'exp_no' ? { type: 'warn', text: 'Work Experience Undertaking required if program has minimum experience criteria.' } : null,
-    storeAs: 'work_exp',
-    next: () => 'q18'
-  },
-
-  // Q18 – Visa risk (Welcome Call / Post-Sale)
-  {
-    id: 'q18', section: 'Post-Sale: Visa Risk (Welcome Call)', num: 'Q17–18',
-    text: 'Visa risk assessment — any of the following apply?',
-    hint: 'These are post-sale checks done during the Welcome Call. Select all that apply.',
-    type: 'options',
-    options: [
-      { label: 'None of the below — clean profile', value: 'visa_clean' },
-      { label: 'Prior visa rejection (any country)', value: 'visa_reject' },
-      { label: 'Has dependents (spouse/children)', value: 'visa_dep' },
-      { label: 'Last education was 6–8 years ago', value: 'visa_edu_gap' },
-      { label: 'Low English speaking ability', value: 'visa_english' },
-    ],
-    note: (v) => {
-      if (v === 'visa_reject') return { type: 'danger', text: 'Prior visa rejection is a serious red flag. Post-sales team must flag this for additional counselling and documentation.' };
-      if (v !== 'visa_clean') return { type: 'warn', text: 'Visa risk factor detected. Post-sales team will assess and may require additional documents or undertakings.' };
-      return null;
-    },
-    storeAs: 'visa_risk',
-    next: () => 'q19'
-  },
-
-  // Q19 – Loan
-  {
-    id: 'q19', section: 'Post-Sale: Loan Assessment', num: 'Q19',
-    text: 'Is the learner planning to take an education loan for on-campus studies?',
-    hint: 'CIBIL score, co-applicant details, and active loans are assessed.',
-    type: 'options',
-    options: [
-      { label: 'No — self-funded', sub: 'Happy flow → Self-Funding undertaking', value: 'no_loan' },
-      { label: 'Yes — education loan required', sub: 'CIBIL, co-applicant, collateral to be assessed', value: 'loan_yes' },
-    ],
-    note: (v) => {
-      if (v === 'loan_yes') return { type: 'warn', text: 'Loan Assessment required: CIBIL score, co-applicant income, age, active loans, and collateral all affect eligibility.' };
-      if (v === 'no_loan') return { type: 'success', text: 'Self-funded learner. Self-Funding / Foreclosure Undertaking required for confirmation.' };
-      return null;
-    },
-    storeAs: 'loan',
-    next: () => 'q20'
-  },
-
-  // Q20 – Awareness / guarantees
-  {
-    id: 'q20', section: 'Final Awareness Check', num: 'Q20',
-    text: 'Has the learner been informed about the following? (confirm all)',
-    hint: 'These must be explicitly communicated and confirmed before enrollment.',
-    type: 'options',
-    options: [
-      { label: 'Informed — aware of EPT, intake date, APS/TestAS if applicable, and NO guarantees on visa/loan/job', value: 'aware_all' },
-      { label: 'Not fully informed — some items pending', sub: 'Must be completed before enrollment confirmation', value: 'aware_partial' },
-    ],
-    note: (v) => v === 'aware_partial' ? { type: 'warn', text: 'Awareness confirmation is mandatory. Enrollment should not proceed until learner confirms understanding of EPT, intake, and no-guarantee policy.' } : null,
-    storeAs: 'awareness',
-    next: () => '__result__'
-  },
-];
-
-// ─────────────────────────────────────────────
-// STATE
-// ─────────────────────────────────────────────
-let answers = {};
-let history = []; // stack of question ids for back navigation
-let currentQ = 'q1';
-let trail = []; // [{q, a}]
-let stepCount = 0;
-
-const qMap = {};
-questions.forEach(q => qMap[q.id] = q);
-
-function getQ(id) { return qMap[id]; }
-
-// ─────────────────────────────────────────────
-// RENDER
-// ─────────────────────────────────────────────
-function render() {
-  if (currentQ === '__result__') { renderResult(); return; }
-  const q = getQ(currentQ);
-  if (!q) { renderResult(); return; }
-
-  const progress = Math.round((stepCount / TOTAL_STEPS) * 100);
-  document.getElementById('pbar').style.width = progress + '%';
-  document.getElementById('plabel').textContent = `Step ${stepCount} of ${TOTAL_STEPS}`;
-
-  let optionsHtml = '';
-  if (q.type === 'options') {
-    optionsHtml = `<div class="options" id="opts">` +
-      q.options.map((o, i) =>
-        `<div class="opt" data-val="${o.value}" onclick="selectOpt(this,'${o.value}')">
-          <div class="opt-dot"></div>
-          <div>
-            <div class="opt-label">${o.label}</div>
-            ${o.sub ? `<div class="opt-sub">${o.sub}</div>` : ''}
-          </div>
-        </div>`
-      ).join('') + `</div>`;
-  } else {
-    optionsHtml = `<input class="text-input" type="text" id="text-val" placeholder="${q.placeholder || ''}" 
-      oninput="enableNext()" onkeydown="if(event.key==='Enter') advance()"/>`;
-  }
-
-  document.getElementById('main-card').innerHTML = `
-    <div class="section-tag">${q.section}</div>
-    <div class="q-num">${q.num}</div>
-    <div class="q-text">${q.text}</div>
-    ${q.hint ? `<div class="q-hint">${q.hint}</div>` : ''}
-    ${optionsHtml}
-    <div id="inline-note-area"></div>
-    <div class="actions">
-      <button class="btn btn-ghost" onclick="goBack()" ${history.length === 0 ? 'disabled' : ''}>← Back</button>
-      <button class="btn btn-primary" id="next-btn" onclick="advance()" disabled>Continue →</button>
-    </div>
-  `;
-
-  // restore previous selection if re-visiting
-  const prev = answers[q.storeAs];
-  if (prev && q.type === 'options') {
-    const el = document.querySelector(`.opt[data-val="${prev}"]`);
-    if (el) { el.classList.add('selected'); document.getElementById('next-btn').disabled = false; showNote(q, prev); }
-  }
-  if (prev && q.type === 'text') {
-    document.getElementById('text-val').value = prev;
-    document.getElementById('next-btn').disabled = false;
+  if (role === 'counsellor') {
+    document.getElementById('hdr-context').textContent = 'New eligibility case — Counsellor intake';
+    renderCounsellorView();
+  } else if (role === 'validator') {
+    document.getElementById('hdr-context').textContent = 'Case review — Validator (Document &amp; Information review)';
+    renderValidatorView();
+  } else if (role === 'learner') {
+    document.getElementById('hdr-context').textContent = 'Your application — Review &amp; submit';
+    renderLearnerView();
   }
 }
 
-function selectOpt(el, val) {
-  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
-  el.classList.add('selected');
-  document.getElementById('next-btn').disabled = false;
-  const q = getQ(currentQ);
-  showNote(q, val);
+function logout() {
+  document.getElementById('app-shell').style.display = 'none';
+  document.getElementById('login-screen').style.display = 'flex';
+  currentRole = null;
 }
+</script>
+<script>
+// ════════════════════════════════════════════════════════════
+// GLOBAL STATE — shared "case file" across all 3 roles
+// ════════════════════════════════════════════════════════════
+const CASE = {
+  answers: {},        // all form answers
+  uploads: {},         // key -> {filename, size, status: 'pending-review'|'correct'|'faulty'}
+  toggles: {},          // Section F toggles
+  naState: {},           // N/A state for APS/TestAS
+  manualTriggers: {},     // validator-checked manual undertakings
+  caseNote: '',            // validator free-text note
+  skippedQuestions: {},     // key -> true if explicitly skipped (excluded from final summary)
+  autoTags: {},              // computed undertaking tags, key -> {label, type}
+  learnerAcknowledged: {},    // undertaking key -> bool (acknowledged in popup)
+  parentEmail: '',
+  learnerEmail: '',
+};
 
-function showNote(q, val) {
-  const area = document.getElementById('inline-note-area');
-  if (!area || !q.note) { return; }
-  const n = q.note(val);
-  if (!n) { area.innerHTML = ''; return; }
-  const icons = { warn: '⚠️', danger: '🚫', success: '✅' };
-  area.innerHTML = `<div class="inline-note ${n.type}"><span class="icon">${icons[n.type]||''}</span><span>${n.text}</span></div>`;
-}
+function A(key) { return CASE.answers[key] || ''; }
+function setA(key, val) { CASE.answers[key] = val; }
 
-function enableNext() {
-  const val = document.getElementById('text-val')?.value?.trim();
-  document.getElementById('next-btn').disabled = !val;
-}
+// ════════════════════════════════════════════════════════════
+// UNDERTAKING DEFINITIONS — used for tags + document generator
+// ════════════════════════════════════════════════════════════
+const UNDERTAKING_TEXT = {
+  age: `Dear {{learner_name}},\n\nThank you for your interest in the {{program_name}} offered by {{target_university_name}} and upGrad Abroad.\n\nIn our experience pertaining to visa policy and statutory guidelines, the probability of securing an on-campus Student Visa for a profile with age as a dominant factor may be low. In the event of a visa refusal, I understand and strongly agree that I will complete the course via the online pathway.\n\nHappy Learning,\nTeam upGrad Abroad`,
+  twelfth_self: `I, {{learner_name}}, hereby affirm:\n\n1. I will secure a minimum of {{required_percentage}}% in my Class 12th Board Examinations for the academic year {{academic_year}} with no active backlogs.\n2. I will submit my final official result/certificate on or before {{month_year_deadline}}.\n3. If I fail to secure the required percentage, I agree to be considered for admission into alternative universities, subject to their respective eligibility criteria.\n4. I confirm I have scored {{class_10_percentage}}% in my Class 10th Board Examination in the year {{class_10_year}}.`,
+  twelfth_parent: `PARENT / LEGAL GUARDIAN CONSENT AND UNDERTAKING\n\nI, {{parent_name}}, being the parent/legal guardian of {{learner_name}}, hereby confirm:\n\n1. The learner is currently pursuing Class XII and must obtain a minimum score of {{required_percentage}}% for the academic year {{academic_year}}, submitting all final marksheet documents on or before {{month_year_deadline}}.\n2. The learner secured {{class_10_percentage}}% marks in the Class X Board Examination conducted in {{class_10_year}}. All documents submitted are authentic.\n3. If the learner fails to meet eligibility requirements, they may be routed to an alternative university/academic pathway. No refund of any fees paid towards the Program shall be applicable on account of non-fulfilment of eligibility criteria.`,
+  docs_backlogs: `1. Diploma Status: I completed my Diploma in {{diploma_course_name}} from {{diploma_college_name}} during {{diploma_years}}. I completed all semesters with {{diploma_backlogs_count}} total backlogs. My final overall percentage is {{diploma_percentage}}%.\n2. Graduation Status: I completed my Graduation in {{grad_course_name}} from {{grad_college_name}} during {{grad_years}}. I completed all semesters with {{grad_backlogs_count}} total backlogs. My final overall percentage is {{grad_percentage}}%.\n3. Timeline: I undertake to submit all pending documentation (including semester marksheets, CMM, Provisional, CV, etc.) within {{month_year_deadline}}. If I fail to submit these within the duration, I agree to be deferred to the next available batch.`,
+  bachelors_pursuing: `I, {{learner_name}} hereby affirm the following:\n\n1. I will score at least {{required_percentage}}% with fewer than the maximum permitted university backlogs in my current undergraduate degree.\n2. I will clear all pending backlogs by the deadline for the upcoming intake.\n3. I will provide my final degree certificate and all semester marksheets by the deadline in {{target_country}}.\n4. I have currently scored {{current_percentage}}% with active backlogs. My pending semester results are awaited.\n5. If I do not score the required percentage, I agree to be admitted into alternative universities according to their respective requirements.`,
+  visa: `Based on historical statutory guidelines, the probability of obtaining an on-campus Student Visa following a history of prior visa rejection(s) is significantly low. In case of an ultimate visa refusal for my primary destination, I explicitly agree to opt for credit transfer to an alternative country for the upcoming intake linked with my {{program_name}}.`,
+  work_exp: `I, {{learner_name}}, confirm that as of today I do not yet meet the full work experience requirement for {{program_name}}.\n\nI undertake that I will complete the required work experience tenure of {{required_experience_tenure}} by {{month_year_deadline}}, and will submit complete official proof (offer letter, relieving letter, or employer confirmation) of the same by that date.\n\nIf I fail to meet this requirement by the stated date, I accept reassignment to an alternative university or program path, subject to its eligibility criteria.`,
+  backup_option: `I have completed my Graduation in {{grad_course_name}} from {{grad_college_name}} ({{grad_years}}) with an overall percentage of {{grad_percentage}}%. I explicitly acknowledge that if the primary university requirements for {{program_name}} are not met, I will automatically proceed with {{backup_course_name}} as my definitive back-up option. I will submit all supporting items within the deadline.`,
+  gap: `I, {{learner_name}}, state that I have taken a gap after completing my last qualification. The gap was due to personal/academic reasons. During this period, I did not engage in any activity that would disqualify me from admission.\n\nI hereby undertake that all information provided is true to the best of my knowledge, and I shall be fully responsible for any discrepancy found later.`,
+  itr: `I confirm that the family ITR for the last 3 consecutive years does not meet the ₹15 lakh threshold required for Australian university applications. I undertake to share all available ITR documents and additional financial proof as required by the university and visa authorities.`,
+  docs_submission_12th: `I confirm that my 12th marksheet is not yet available. I undertake to submit the final marksheet and all related academic documents at the earliest, and acknowledge that admission remains provisional until these documents are submitted and verified.`,
+  semester_docs: `I confirm that not all individual semester marksheets are currently available. I undertake to submit all pending semester-wise marksheets, CMM, and Provisional certificate within the agreed timeline. If I fail to do so, I agree to be considered for the next available batch.`,
+  coapplicant: `I acknowledge that my loan co-applicant's profile (income and/or age) does not meet the standard lending criteria. I understand this may affect loan approval and undertake to provide additional documentation or an alternative co-applicant as required.`,
+  foreclosure: `I confirm that I currently have an active loan exceeding ₹5 lakh with a remaining tenure greater than 24 months. I undertake to either foreclose this loan or provide additional documentation demonstrating my repayment capacity before the new education loan is processed.`,
+  selffunding: `I confirm that I have opted for an education loan, however my co-applicant does not meet the standard compliance checks. I hereby declare that I will self-fund this program in the event the loan is not approved, and confirm I have the financial means to do so.`,
+};
 
-function advance() {
-  const q = getQ(currentQ);
-  let val;
-  if (q.type === 'text') {
-    val = document.getElementById('text-val')?.value?.trim();
-    if (!val) return;
-  } else {
-    const sel = document.querySelector('.opt.selected');
-    if (!sel) return;
-    val = sel.dataset.val;
-  }
+const UNDERTAKING_LABEL = {
+  age:'Age Undertaking', twelfth_self:'12th Pursuing/Pass Declaration (Self)', twelfth_parent:'12th Pursuing/Pass — Parent Consent',
+  docs_backlogs:'Documents Submission / Backlogs Undertaking', bachelors_pursuing:"Bachelor's Pursuing Undertaking",
+  visa:'Visa Undertaking', work_exp:'Work Experience Undertaking', backup_option:'Back-up Option Undertaking',
+  gap:'Gap Justification Undertaking', itr:'ITR / Income Proof Undertaking', docs_submission_12th:'Document Submission Undertaking (12th)',
+  semester_docs:'Document Submission / Backlogs Undertaking (Semester)', coapplicant:'Co-applicant Undertaking',
+  foreclosure:'Foreclosure Undertaking', selffunding:'Self-Funding Declaration',
+};
 
-  answers[q.storeAs] = val;
-  trail.push({ q: q.num + ' ' + q.text, a: val, label: q.type === 'options' ? document.querySelector('.opt.selected .opt-label')?.textContent : val });
+const UNDERTAKING_DECISION_MAKER = {
+  age:'self', twelfth_self:'self', twelfth_parent:'parent', docs_backlogs:'self', bachelors_pursuing:'self',
+  visa:'self', work_exp:'self', backup_option:'self', gap:'self', itr:'self', docs_submission_12th:'self',
+  semester_docs:'self', coapplicant:'self', foreclosure:'self', selffunding:'self',
+};
 
-  // Check hard ineligibility
-  if (q.ineligibleIf && q.ineligibleIf(val, answers)) {
-    answers.__ineligible__ = true;
-    answers.__ineligible_reason__ = q.text;
-    currentQ = '__result__';
-    renderResult();
+// ════════════════════════════════════════════════════════════
+// COURSE CATALOG — filtered by degree level
+// ════════════════════════════════════════════════════════════
+const COURSE_CATALOG = {
+  UG: [
+    {val:'compsci', label:'BSc Computer Science'},
+    {val:'bba', label:'BBA — Business Administration'},
+    {val:'bsc_datasci', label:'BSc Data Science'},
+  ],
+  PG: [
+    {val:'dataScience', label:'MSc Data Science'},
+    {val:'appliedAI', label:'MSc Applied AI'},
+    {val:'businessAnalytics', label:'MBA — Business Analytics'},
+    {val:'cybersecurity', label:'MSc Cybersecurity'},
+  ],
+};
+
+function renderCoursesList() {
+  const deg = A('a-degree');
+  const wrap = document.getElementById('a-courses-opts');
+  const hint = document.getElementById('courses-hint');
+  if (!wrap) return;
+  if (!deg) {
+    wrap.innerHTML = `<div style="font-size:12px;color:var(--muted);padding:10px 0">Choose UG or PG above to see course options.</div>`;
     return;
   }
-
-  history.push(currentQ);
-  stepCount++;
-  const nextId = q.next(answers);
-  currentQ = nextId;
-  render();
+  if (hint) hint.textContent = 'Select all programs the learner is considering. Selecting more than one auto-triggers a Back-up Option Undertaking.';
+  wrap.innerHTML = COURSE_CATALOG[deg].map(c =>
+    `<div class="chk-opt" data-val="${c.val}" onclick="chkToggle(this,'a-courses','regular')"><div class="chk-box"><span class="chk-tick">✓</span></div><div class="opt-label">${c.label}</div></div>`
+  ).join('');
+  delete CASE.answers['a-courses'];
 }
 
-function goBack() {
-  if (history.length === 0) return;
-  currentQ = history.pop();
-  stepCount = Math.max(0, stepCount - 1);
-  trail.pop();
-  render();
+// ════════════════════════════════════════════════════════════
+// AUTO-TRIGGER ENGINE — recomputes CASE.autoTags from CASE.answers
+// ════════════════════════════════════════════════════════════
+function recomputeAutoTags() {
+  const t = {};
+  const age = A('a-age');           // below18 | 18to40 | above40
+  const degree = A('a-degree');      // UG | PG
+  const country = A('a-country');
+
+  // Age Undertaking: bachelors > 30 OR masters > 40
+  // (we only have age bands, so: above40 always triggers; 18to40 triggers only if UG and exact age unknown - skip;
+  //  we approximate "bachelors > 30" using a dedicated numeric age field)
+  const exactAge = parseInt(A('a-exact-age')) || null;
+  if ((degree === 'UG' && exactAge && exactAge > 30) || (degree === 'PG' && exactAge && exactAge > 40) || age === 'above40') {
+    t.age = true;
+  }
+
+  // 12th Pursuing/Pass/Diploma
+  const twelfth = A('b-twelfth'); // yes | diploma | diploma12 | pursuing
+  if (['pursuing','diploma','diploma12'].includes(twelfth)) {
+    if (age === 'below18' || (exactAge && exactAge < 18)) t.twelfth_parent = true;
+    else t.twelfth_self = true;
+  }
+
+  // Bachelor's Pursuing (IIIT-B/IMT/PwC specific) — approximate via degree=UG + pursuing grad
+  if (degree === 'UG' && A('b-grad') === 'yes') {
+    t.bachelors_pursuing = true;
+  }
+
+  // Gap Justification
+  if (A('b-gap') === 'yes' || A('d-pggap') === 'yes') t.gap = true;
+
+  // Docs/backlogs — missing docs at multiple points
+  if (A('b-ms12') === 'no') t.docs_submission_12th = true;
+  if (A('b-sem') === 'no') t.semester_docs = true;
+  if (A('d-masterdocs') === 'no') t.semester_docs = true;
+
+  // Visa Undertaking — auto from prior rejection checkbox
+  const visaVals = CASE.answers['e-visa'] || [];
+  if (Array.isArray(visaVals) && visaVals.includes('rejection')) t.visa = true;
+
+  // Work experience — flagged for Validator, NOT auto-undertaking
+  // (Work Experience Undertaking commits to completing required tenure by a date — needs human judgment, not an auto-rule)
+  if (A('d-cv') === 'no') t.work_exp_flag = true;
+
+  // ITR — Australia, below threshold
+  if (country === 'australia' && A('c-itr') === 'no') t.itr = true;
+
+  // Co-applicant / Foreclosure — auto from numeric Section E fields
+  if (A('e-loan') === 'yes') {
+    const coIncome = A('e-coincome');
+    const coAgeVal = parseInt(document.getElementById('e-coage')?.value) || null;
+    if (coIncome === 'lt5' || (coAgeVal && (coAgeVal < 21 || coAgeVal > 58))) t.coapplicant = true;
+
+    const activeLoan = A('e-activeloan');
+    const tenure = A('e-tenure');
+    if (activeLoan === 'gt5' && tenure === 'gt24') t.foreclosure = true;
+  }
+
+  // Backup option — multi-course selection in Section A
+  const courses = CASE.answers['a-courses'] || [];
+  if (Array.isArray(courses) && courses.length > 1) t.backup_option = true;
+
+  CASE.autoTags = t;
+  paintAllTags();
 }
 
-// ─────────────────────────────────────────────
-// RESULT
-// ─────────────────────────────────────────────
-function renderResult() {
-  document.getElementById('pbar').style.width = '100%';
-  document.getElementById('plabel').textContent = 'Complete';
+function paintAllTags() {
+  document.querySelectorAll('.ut-tag[data-ukey]').forEach(el => {
+    const key = el.dataset.ukey;
+    if (CASE.autoTags[key]) {
+      el.classList.add('show');
+      if (['itr','foreclosure','coapplicant'].includes(key)) el.classList.add('danger');
+    } else {
+      el.classList.remove('show');
+    }
+  });
+}
 
-  const undertakings = [];
-  const happyItems = [];
-  const flags = [];
+// ════════════════════════════════════════════════════════════
+// FILE UPLOAD SIMULATION
+// ════════════════════════════════════════════════════════════
+function simulateUpload(key, labelEl) {
+  const fakeNames = ['marksheet_scan.pdf','document.pdf','transcript.pdf','certificate.pdf'];
+  const fname = fakeNames[Math.floor(Math.random()*fakeNames.length)];
+  const fsize = (Math.random()*3+0.4).toFixed(1)+' MB';
+  CASE.uploads[key] = {filename:fname, size:fsize, status:'pending-review'};
+  renderUploadBox(key);
+  if (typeof refreshValidatorSidebar === 'function' && currentRole === 'validator') refreshValidatorSidebar();
+}
 
-  // Compute undertakings and flags
-  if (answers.age === 'below18') undertakings.push('Legal Guardian Undertaking (age below 18)');
-  if (answers.age === 'above40') undertakings.push('Visa Undertaking (age above 40 for Masters)');
-  if (answers.twelfth === 'diploma') undertakings.push('Commitment Undertaking — Bachelor\'s enrollment criteria');
-  if (answers.twelfth === 'pursuing12') undertakings.push('12th Pursuing Undertaking (eligibility after results)');
-  if (answers.score12 === 'below50') flags.push('12th score below 50% — major academic risk');
-  if (answers.marksheet12 === 'notavail12') undertakings.push('Document Submission Undertaking (12th marksheet pending)');
-  if (answers.medium === 'other_lang') undertakings.push('Language Medium Undertaking (English proficiency)');
-  if (answers.gap === 'gap') undertakings.push('Gap Justification Undertaking');
-  if (answers.itr === 'itr_no') undertakings.push('ITR Undertaking (Australia ₹15L requirement partial)');
-  if (answers.grad_status === 'pursuing_grad') undertakings.push('Pursuing Undertaking — IIIT-B / IMT / PWC');
-  if (answers.sem_sheets === 'sem_no') undertakings.push('Document Submission / Backlog Undertaking (semester marksheets)');
-  if (answers.masters === 'pursuing_masters') undertakings.push('Masters Marksheet Submission (pursuing)');
-  if (answers.pg_gap === 'pg_gap') undertakings.push('Gap Justification Undertaking (post-graduation gap)');
-  if (answers.work_exp === 'exp_no') undertakings.push('Work Experience Undertaking (if program requires experience)');
-  if (answers.visa_risk && answers.visa_risk !== 'visa_clean') flags.push('Visa risk flag: ' + answers.visa_risk.replace('visa_','').replace('_',' '));
-  if (answers.loan === 'loan_yes') undertakings.push('Loan Assessment required — CIBIL, co-applicant, collateral');
-  if (answers.loan === 'no_loan') undertakings.push('Self-Funding / Foreclosure Undertaking');
-  if (answers.awareness === 'aware_partial') flags.push('Awareness confirmation incomplete — must resolve before enrollment');
+function renderUploadBox(key) {
+  const box = document.getElementById('up-'+key);
+  if (!box) return;
+  const u = CASE.uploads[key];
+  if (!u) {
+    box.classList.remove('has-file');
+    box.querySelector('.upload-text').textContent = 'Click to simulate file upload';
+    const st = box.querySelector('.upload-status'); if (st) st.remove();
+    return;
+  }
+  box.classList.add('has-file');
+  box.querySelector('.upload-text').textContent = `${u.filename} · ${u.size}`;
+  let st = box.querySelector('.upload-status');
+  if (!st) { st = document.createElement('span'); st.className='upload-status'; box.appendChild(st); }
+  st.className = 'upload-status ' + (u.status === 'correct' ? 'correct' : u.status === 'faulty' ? 'faulty' : 'pending-review');
+  st.textContent = u.status === 'correct' ? 'Verified' : u.status === 'faulty' ? 'Faulty' : 'Pending review';
+}
 
-  // Happy items
-  if (answers.score12 === 'above65') happyItems.push('12th score above 65% — ✅');
-  if (answers.twelfth === 'yes12') happyItems.push('12th fully completed — ✅');
-  if (answers.naac === 'naac_aplus' || answers.naac === 'naac_a') happyItems.push('NAAC A or A+ accreditation — ✅');
-  if (answers.gap === 'nogap') happyItems.push('No academic or professional gap — ✅');
-  if (answers.phd === 'no_phd') happyItems.push('Not a PhD holder — ✅');
-  if (answers.masters === 'no_masters') happyItems.push('No prior Masters degree — ✅');
-  if (answers.visa_risk === 'visa_clean') happyItems.push('Clean visa profile — ✅');
-  if (answers.grad_status === 'grad_done') happyItems.push('Graduation fully completed — ✅');
-  if (answers.awareness === 'aware_all') happyItems.push('Learner fully aware of EPT, intakes, and no-guarantee policy — ✅');
+function uploadField(key, label) {
+  return `<div class="upload-box" id="up-${key}" onclick="simulateUpload('${key}')">
+    <span class="upload-icon">📎</span>
+    <span class="upload-text">Click to simulate file upload</span>
+  </div>`;
+}
+</script>
+<script>
+// ════════════════════════════════════════════════════════════
+// COUNSELLOR VIEW — renders the full 6-section form
+// ════════════════════════════════════════════════════════════
+function renderCounsellorView() {
+  document.getElementById('sec-nav').style.display = 'flex';
+  document.querySelector('.prog-row').style.display = 'flex';
+  document.getElementById('main-layout').style.gridTemplateColumns = '1fr';
 
-  const isIneligible = answers.__ineligible__;
-  const isHappy = !isIneligible && undertakings.length === 0 && flags.length === 0;
-  const outcome = isIneligible ? 'ineligible' : (undertakings.length === 0 && flags.length === 0 ? 'happy' : 'undertaking');
+  const col = document.getElementById('main-col');
+  col.innerHTML = `
 
-  const headlines = {
-    happy: '🟢 Happy Flow — Fully Eligible',
-    undertaking: '🟡 Eligible with Undertakings',
-    ineligible: '🔴 Not Eligible',
-  };
-  const subs = {
-    happy: 'This learner meets all pre-sales eligibility criteria with no undertakings or flags. This is the ideal scenario — enroll with standard documentation.',
-    undertaking: 'This learner is eligible but requires one or more undertakings to be collected and verified before enrollment is confirmed.',
-    ineligible: `Enrollment cannot proceed. Hard ineligibility rule triggered: "${answers.__ineligible_reason__ || 'See flags below'}". This must be communicated clearly to the learner.`,
-  };
+  <!-- ═══ SECTION A — PERSONAL ═══ -->
+  <div class="sec-card visible" id="sec-A">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Section A</div>
+      <div class="sec-title">Personal information</div>
+      <div class="sec-desc">Basic identity, program intent, and interested courses.</div>
+      <button class="btn btn-ghost btn-sm" style="margin-top:10px" onclick="fillAllTestData()">⚡ Fill entire form with test data</button>
+    </div>
 
-  document.getElementById('main-card').innerHTML = `
-    <div class="result-card ${outcome}">
-      <div class="result-headline">${headlines[outcome]}</div>
-      <div class="result-sub">${subs[outcome]}</div>
+    <div class="q-block">
+      <div class="q-num">Q1 &amp; Q2</div>
+      <div class="q-label-row"><div class="q-label">Learner's full name</div><button class="skip-btn" onclick="fillDummy('a-name','Rahul Sharma')">Fill test value</button></div>
+      <input class="field" id="a-name" placeholder="First and last name" oninput="checkSec('A')"/>
+    </div>
 
-      ${happyItems.length ? `
-        <div class="result-section-title">What's clean</div>
-        <ul class="result-list ${outcome}">
-          ${happyItems.map(i => `<li><span class="bullet"></span><span>${i}</span></li>`).join('')}
-        </ul>` : ''}
+    <div class="q-block">
+      <div class="q-num">Q3 — Exact age</div>
+      <div class="q-label">Learner's exact age (years)</div>
+      <div class="q-hint">Used to compute Age Undertaking precisely (Bachelor's &gt;30, Masters &gt;40) and the 18-year guardian threshold.</div>
+      <input class="field" id="a-exact-age" type="number" min="14" max="65" placeholder="e.g. 22" oninput="onExactAgeChange()"/>
+      <div id="note-age"></div>
+      <div class="ut-tag" data-ukey="age"><span>📋</span> Age Undertaking</div>
+    </div>
 
-      ${undertakings.length ? `
-        <div class="result-section-title">Undertakings to collect</div>
-        <div class="badge-row">
-          ${undertakings.map(u => `<span class="badge u">📋 ${u}</span>`).join('')}
-        </div>` : ''}
+    <div class="q-block">
+      <div class="q-num">Q4</div>
+      <div class="q-label">Intended degree level</div>
+      <div class="opts" id="a-degree-opts">
+        <div class="opt" data-val="UG" onclick="pick(this,'a-degree');onDegreeChange()"><div class="opt-dot"></div><div class="opt-label">UG — Undergraduate / Bachelors</div></div>
+        <div class="opt" data-val="PG" onclick="pick(this,'a-degree');onDegreeChange()"><div class="opt-dot"></div><div class="opt-label">PG — Postgraduate / Masters</div></div>
+      </div>
+    </div>
 
-      ${flags.length ? `
-        <div class="result-section-title">Risk flags</div>
-        <div class="badge-row">
-          ${flags.map(f => `<span class="badge i">🚩 ${f}</span>`).join('')}
-        </div>` : ''}
+    <div class="q-block">
+      <div class="q-num">Q4.1</div>
+      <div class="q-label">Target country</div>
+      <div class="q-hint">Activates country-specific checks in Section C.</div>
+      <div class="opts" id="a-country-opts">
+        <div class="opt" data-val="australia" onclick="pick(this,'a-country');onCountryChange()"><div class="opt-dot"></div><div class="opt-label">Australia</div></div>
+        <div class="opt" data-val="germany" onclick="pick(this,'a-country');onCountryChange()"><div class="opt-dot"></div><div class="opt-label">Germany</div></div>
+        <div class="opt" data-val="france" onclick="pick(this,'a-country');onCountryChange()"><div class="opt-dot"></div><div class="opt-label">France / Finland / Other Europe</div></div>
+        <div class="opt" data-val="usa" onclick="pick(this,'a-country');onCountryChange()"><div class="opt-dot"></div><div class="opt-label">USA</div></div>
+      </div>
+    </div>
 
-      <div style="margin-top:22px; padding-top:18px; border-top: 1px solid rgba(0,0,0,0.08);">
-        <span class="trail-toggle" onclick="toggleTrail()">View full question trail ↓</span>
-        <div id="trail">
-          ${trail.map(t => `
-            <div class="trail-item">
-              <span class="trail-q">${t.q.split(' ')[0]}</span>
-              <span class="trail-a">→ ${t.label || t.a}</span>
-            </div>`).join('')}
+    <div class="q-block">
+      <div class="q-num">Q4.2</div>
+      <div class="q-label">Interested course(s)</div>
+      <div class="q-hint" id="courses-hint">Select a degree level above first to see relevant courses. Selecting more than one auto-triggers a Back-up Option Undertaking.</div>
+      <div class="chk-opts" id="a-courses-opts">
+        <div style="font-size:12px;color:var(--muted);padding:10px 0" id="courses-placeholder">Choose UG or PG above to see course options.</div>
+      </div>
+      <div id="note-courses"></div>
+      <div class="ut-tag" data-ukey="backup_option"><span>📋</span> Back-up Option Undertaking</div>
+    </div>
+
+    <div class="sec-actions">
+      <div style="font-size:11.5px;color:var(--muted)">Fill all fields to continue</div>
+      <button class="btn btn-primary" id="btn-A" onclick="nextSec('B')" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION B — ACADEMIC ═══ -->
+  <div class="sec-card" id="sec-B">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Section B</div>
+      <div class="sec-title">Academic background</div>
+      <div class="sec-desc">10th, 12th, gap, and graduation details. Upload documents where required.</div>
+    </div>
+
+    <div class="q-block" id="qb-5">
+      <div class="q-num">Q5</div>
+      <div class="q-label">10th marksheet score</div>
+      <div class="q-hint">Enter percentage (0–100). Toggle to CGPA if needed.</div>
+      <div class="field-row">
+        <input class="field" id="b-score10" type="number" min="0" max="100" step="0.1" placeholder="e.g. 78.5" oninput="scoreZone('b-score10','zone10','%')"/>
+        <button class="unit-toggle active" id="toggle10" onclick="toggleUnit('10')">%</button>
+      </div>
+      <div class="score-zone" id="zone10"></div>
+      ${uploadField('upload-10th','10th Marksheet')}
+    </div>
+
+    <div class="q-block" id="qb-6">
+      <div class="q-num">Q6</div>
+      <div class="q-label">12th standard completion status</div>
+      <div class="opts" id="b-twelfth-opts">
+        <div class="opt" data-val="yes" onclick="pick(this,'b-twelfth');on12Change()"><div class="opt-dot"></div><div class="opt-label">Yes — completed 12th</div></div>
+        <div class="opt" data-val="diploma" onclick="pick(this,'b-twelfth');on12Change()"><div class="opt-dot"></div><div><div class="opt-label">Diploma only (no 12th)</div><div class="opt-sub">Commitment undertaking required</div></div></div>
+        <div class="opt" data-val="diploma12" onclick="pick(this,'b-twelfth');on12Change()"><div class="opt-dot"></div><div><div class="opt-label">Diploma + 12th both</div><div class="opt-sub">Commitment undertaking required</div></div></div>
+        <div class="opt" data-val="pursuing" onclick="pick(this,'b-twelfth');on12Change()"><div class="opt-dot"></div><div><div class="opt-label">No — still pursuing 12th</div><div class="opt-sub">12th Pursuing undertaking required</div></div></div>
+      </div>
+      <div id="note-twelfth"></div>
+      <div class="ut-tag" data-ukey="twelfth_self"><span>📋</span> 12th Pursuing/Pass (Self)</div>
+      <div class="ut-tag" data-ukey="twelfth_parent"><span>📋</span> 12th Pursuing/Pass (Parent Consent)</div>
+    </div>
+
+    <div class="q-block hidden" id="qb-6_1">
+      <div class="q-num">Q6.1</div>
+      <div class="q-label">12th percentage / CGPA</div>
+      <div class="q-hint">Above 65% = happy flow · 50–65% = borderline · Below 50% = risk flag.</div>
+      <div class="field-row">
+        <input class="field" id="b-score12" type="number" min="0" max="100" step="0.1" placeholder="e.g. 72.0" oninput="scoreZone('b-score12','zone12','%')"/>
+        <button class="unit-toggle active" id="toggle12" onclick="toggleUnit('12')">%</button>
+      </div>
+      <div class="score-zone" id="zone12"></div>
+    </div>
+
+    <div class="q-block hidden" id="qb-6_2">
+      <div class="q-num">Q6.2</div>
+      <div class="q-label">12th marksheet available?</div>
+      <div class="opts" id="b-ms12-opts">
+        <div class="opt" data-val="yes" onclick="pick(this,'b-ms12');on12MsChange()"><div class="opt-dot"></div><div class="opt-label">Yes — available, will upload</div></div>
+        <div class="opt" data-val="no" onclick="pick(this,'b-ms12');on12MsChange()"><div class="opt-dot"></div><div><div class="opt-label">Not yet available</div><div class="opt-sub">Document Submission Undertaking required</div></div></div>
+      </div>
+      <div id="upload12-wrap"></div>
+      <div class="ut-tag" data-ukey="docs_submission_12th"><span>📋</span> Document Submission Undertaking</div>
+    </div>
+
+    <div class="q-block hidden" id="qb-6_3">
+      <div class="q-num">Q6.3</div>
+      <div class="q-label">Language medium in 12th</div>
+      <div class="opts" id="b-lang-opts">
+        <div class="opt" data-val="english" onclick="pick(this,'b-lang')"><div class="opt-dot"></div><div class="opt-label">English medium</div></div>
+        <div class="opt" data-val="other" onclick="pick(this,'b-lang')"><div class="opt-dot"></div><div><div class="opt-label">Other language medium</div><div class="opt-sub">English proficiency undertaking required</div></div></div>
+      </div>
+    </div>
+
+    <div class="q-block hidden" id="qb-6_4">
+      <div class="q-num">Q6.4</div>
+      <div class="q-label-row"><div class="q-label">Year of 12th completion</div><div><button class="skip-btn" onclick="fillDummy('b-year12','2022')">Fill test value</button> <button class="skip-btn" onclick="document.getElementById('b-year12').value='';CASE.skippedQuestions['b-year12']=true;this.classList.toggle('skipped');checkSec('B')">Skip</button></div></div>
+      <input class="field" id="b-year12" type="number" min="2000" max="2030" placeholder="e.g. 2022" oninput="delete CASE.skippedQuestions['b-year12'];checkSec('B')"/>
+    </div>
+
+    <div class="q-block" id="qb-7">
+      <div class="q-num">Q7</div>
+      <div class="q-label">Any academic or professional gap?</div>
+      <div class="opts" id="b-gap-opts">
+        <div class="opt" data-val="no" onclick="pick(this,'b-gap');onGapChange()"><div class="opt-dot"></div><div class="opt-label">No gap — continuous timeline</div></div>
+        <div class="opt" data-val="yes" onclick="pick(this,'b-gap');onGapChange()"><div class="opt-dot"></div><div><div class="opt-label">Yes — there is a gap</div><div class="opt-sub">Gap Justification Undertaking required</div></div></div>
+      </div>
+      <div id="note-gap"></div>
+      <div class="ut-tag" data-ukey="gap"><span>📋</span> Gap Justification Undertaking</div>
+    </div>
+
+    <div class="q-block" id="qb-9">
+      <div class="q-num">Q9</div>
+      <div class="q-label">Is the learner currently pursuing graduation?</div>
+      <div class="opts" id="b-grad-opts">
+        <div class="opt" data-val="yes" onclick="pick(this,'b-grad');onGradChange()"><div class="opt-dot"></div><div><div class="opt-label">Yes — still pursuing graduation</div><div class="opt-sub">Bachelor's Pursuing Undertaking required</div></div></div>
+        <div class="opt" data-val="no" onclick="pick(this,'b-grad');onGradChange()"><div class="opt-dot"></div><div class="opt-label">No — graduation fully completed</div></div>
+      </div>
+      <div id="note-grad"></div>
+      <div class="ut-tag" data-ukey="bachelors_pursuing"><span>📋</span> Bachelor's Pursuing Undertaking</div>
+    </div>
+
+    <div class="q-block" id="qb-9_1">
+      <div class="q-num">Q9.1</div>
+      <div class="q-label">Graduation degree type and duration</div>
+      <div class="opts" id="b-gtype-opts">
+        <div class="opt" data-val="3yr" onclick="pick(this,'b-gtype')"><div class="opt-dot"></div><div class="opt-label">3-year degree (BSc, BCom, BA etc.)</div></div>
+        <div class="opt" data-val="4yr" onclick="pick(this,'b-gtype')"><div class="opt-dot"></div><div class="opt-label">4-year degree (BTech, BE, BCA etc.)</div></div>
+        <div class="opt" data-val="5yr" onclick="pick(this,'b-gtype')"><div class="opt-dot"></div><div class="opt-label">5-year integrated degree</div></div>
+      </div>
+    </div>
+
+    <div class="q-block" id="qb-9_2">
+      <div class="q-num">Q9.2</div>
+      <div class="q-label">Mode of degree</div>
+      <div class="opts" id="b-gmode-opts">
+        <div class="opt" data-val="regular" onclick="pick(this,'b-gmode')"><div class="opt-dot"></div><div class="opt-label">Regular / full-time</div></div>
+        <div class="opt" data-val="distance" onclick="pick(this,'b-gmode')"><div class="opt-dot"></div><div><div class="opt-label">Distance / Open / Correspondence</div><div class="opt-sub">Flag — most universities will not accept</div></div></div>
+        <div class="opt" data-val="parttime" onclick="pick(this,'b-gmode')"><div class="opt-dot"></div><div class="opt-label">Part-time</div></div>
+      </div>
+    </div>
+
+    <div class="q-block" id="qb-9_3">
+      <div class="q-num">Q9.3</div>
+      <div class="q-label-row"><div class="q-label">Timeline of graduation</div><button class="skip-btn" onclick="skipQ('b-gtimeline','B')">Skip</button></div>
+      <div class="opts" id="b-gtimeline-opts">
+        <div class="opt" data-val="ontime" onclick="pick(this,'b-gtimeline')"><div class="opt-dot"></div><div class="opt-label">Completed within stipulated duration</div></div>
+        <div class="opt" data-val="extended" onclick="pick(this,'b-gtimeline')"><div class="opt-dot"></div><div class="opt-label">Extended — took longer than standard</div></div>
+      </div>
+    </div>
+
+    <div class="q-block" id="qb-9_4">
+      <div class="q-num">Q9.4</div>
+      <div class="q-label">All individual semester marksheets available?</div>
+      <div class="opts" id="b-sem-opts">
+        <div class="opt" data-val="yes" onclick="pick(this,'b-sem');onSemChange()"><div class="opt-dot"></div><div class="opt-label">Yes — all semesters available</div></div>
+        <div class="opt" data-val="no" onclick="pick(this,'b-sem');onSemChange()"><div class="opt-dot"></div><div><div class="opt-label">No — some missing</div><div class="opt-sub">Document Submission / Backlog Undertaking</div></div></div>
+      </div>
+      <div id="upload-sem-wrap"></div>
+      <div class="ut-tag" data-ukey="semester_docs"><span>📋</span> Semester Docs / Backlogs Undertaking</div>
+    </div>
+
+    <div class="q-block" id="qb-9_5">
+      <div class="q-num">Q9.5</div>
+      <div class="q-label-row"><div class="q-label">Consolidated Marksheet (CMM) / Transcript — final graduation CGPA / %</div><button class="skip-btn" onclick="fillDummy('b-cgpa','7.8')">Fill test value</button></div>
+      <div class="field-row">
+        <input class="field" id="b-cgpa" type="number" min="0" max="100" step="0.01" placeholder="e.g. 7.8 or 72.5" oninput="checkSec('B')"/>
+      </div>
+      ${uploadField('upload-cmm-grad','Graduation CMM')}
+    </div>
+
+    <div class="q-block" id="qb-9_6">
+      <div class="q-num">Q9.6</div>
+      <div class="q-label-row"><div class="q-label">Grading scale of graduation</div><button class="skip-btn" onclick="skipQ('b-gscale','B')">Skip</button></div>
+      <div class="opts" id="b-gscale-opts">
+        <div class="opt" data-val="cgpa10" onclick="pick(this,'b-gscale')"><div class="opt-dot"></div><div class="opt-label">CGPA out of 10</div></div>
+        <div class="opt" data-val="cgpa4" onclick="pick(this,'b-gscale')"><div class="opt-dot"></div><div class="opt-label">CGPA out of 4 (US scale)</div></div>
+        <div class="opt" data-val="pct" onclick="pick(this,'b-gscale')"><div class="opt-dot"></div><div class="opt-label">Percentage (%)</div></div>
+      </div>
+    </div>
+
+    <div class="q-block" id="qb-9_7">
+      <div class="q-num">Q9.7</div>
+      <div class="q-label-row"><div class="q-label">Grades in Maths and Programming subjects</div><button class="skip-btn" onclick="skipQ('b-math','B')">Skip</button></div>
+      <div class="opts" id="b-math-opts">
+        <div class="opt" data-val="above7" onclick="pick(this,'b-math')"><div class="opt-dot"></div><div class="opt-label">All grades ≥ 7 / 10</div></div>
+        <div class="opt" data-val="some7" onclick="pick(this,'b-math')"><div class="opt-dot"></div><div class="opt-label">Some grades between 5–7</div></div>
+        <div class="opt" data-val="below5" onclick="pick(this,'b-math')"><div class="opt-dot"></div><div class="opt-label">Grades below 5</div></div>
+      </div>
+    </div>
+
+    <div class="q-block" id="qb-12">
+      <div class="q-num">Q12</div>
+      <div class="q-label">Was the graduation degree completed in India?</div>
+      <div class="opts" id="b-gradcountry-opts">
+        <div class="opt" data-val="india" onclick="pick(this,'b-gradcountry');onGradCountryChange()"><div class="opt-dot"></div><div class="opt-label">Yes — Indian university</div></div>
+        <div class="opt" data-val="abroad" onclick="pick(this,'b-gradcountry');onGradCountryChange()"><div class="opt-dot"></div><div class="opt-label">No — degree from another country</div></div>
+      </div>
+    </div>
+
+    <div class="q-block hidden" id="qb-13">
+      <div class="q-num">Q13</div>
+      <div class="q-label">NAAC accreditation grade of the graduation university</div>
+      <div class="q-hint">Applies to Indian universities only. Below A is a hard ineligibility stop.</div>
+      <div class="opts" id="b-naac-opts">
+        <div class="opt" data-val="Aplus" onclick="pick(this,'b-naac');onNaac(this.dataset.val)"><div class="opt-dot"></div><div class="opt-label">A++ or A+</div></div>
+        <div class="opt" data-val="A" onclick="pick(this,'b-naac');onNaac(this.dataset.val)"><div class="opt-dot"></div><div class="opt-label">A</div></div>
+        <div class="opt" data-val="belowA" onclick="pick(this,'b-naac');onNaac(this.dataset.val)"><div class="opt-dot"></div><div class="opt-label">Below A (B, C etc.)</div></div>
+        <div class="opt" data-val="unknown" onclick="pick(this,'b-naac');onNaac(this.dataset.val)"><div class="opt-dot"></div><div class="opt-label">Not available / Unknown</div></div>
+      </div>
+      <div id="note-naac"></div>
+      <div id="blocker-naac" style="display:none"><div class="blocker"><div class="blocker-title">🚫 Ineligible — Hard Stop</div><div class="blocker-body">NAAC grade below A or unknown. This learner cannot proceed with enrollment.</div></div></div>
+    </div>
+
+    <div class="sec-actions">
+      <button class="btn btn-ghost" onclick="goTab('A')">← Back</button>
+      <button class="btn btn-primary" id="btn-B" onclick="nextSec('C')" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION C — COUNTRY SPECIFIC ═══ -->
+  <div class="sec-card" id="sec-C">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Section C</div>
+      <div class="sec-title">Country-specific checks</div>
+      <div class="sec-desc">Questions relevant to the selected target country.</div>
+    </div>
+
+    <div class="q-block hidden" id="qc-itr">
+      <div class="q-num">Q8 — Australia only</div>
+      <div class="q-label">Family ITR of ₹15 lakh for 3 consecutive years from the same blood relation?</div>
+      <div class="opts" id="c-itr-opts">
+        <div class="opt" data-val="yes" onclick="pick(this,'c-itr')"><div class="opt-dot"></div><div class="opt-label">Yes — ITR documents available</div></div>
+        <div class="opt" data-val="no" onclick="pick(this,'c-itr')"><div class="opt-dot"></div><div><div class="opt-label">No / Partial</div><div class="opt-sub">ITR Undertaking + share all available docs</div></div></div>
+      </div>
+      <div class="ut-tag danger" data-ukey="itr"><span>📋</span> ITR / Income Proof Undertaking</div>
+    </div>
+
+    <div class="q-block hidden" id="qc-gpa">
+      <div class="q-num">Q10 — Germany only</div>
+      <div class="q-label">Calculated German GPA</div>
+      <div class="opts" id="c-gpa-opts">
+        <div class="opt" data-val="3.5" onclick="pick(this,'c-gpa')"><div class="opt-dot"></div><div class="opt-label">3.5 and above</div></div>
+        <div class="opt" data-val="3.0" onclick="pick(this,'c-gpa')"><div class="opt-dot"></div><div class="opt-label">3.0 to 3.49</div></div>
+        <div class="opt" data-val="2.0" onclick="pick(this,'c-gpa')"><div class="opt-dot"></div><div class="opt-label">2.0 to 2.99</div></div>
+        <div class="opt" data-val="below2" onclick="pick(this,'c-gpa')"><div class="opt-dot"></div><div class="opt-label">Below 2.0</div></div>
+      </div>
+    </div>
+
+    <div class="q-block hidden" id="qc-anabin">
+      <div class="q-num">Q11 — Germany only</div>
+      <div class="q-label">Anabin status of the graduation university</div>
+      <div class="opts" id="c-anabin-opts">
+        <div class="opt" data-val="Hplus" onclick="pick(this,'c-anabin')"><div class="opt-dot"></div><div class="opt-label">H+ (Fully recognised)</div></div>
+        <div class="opt" data-val="H" onclick="pick(this,'c-anabin')"><div class="opt-dot"></div><div class="opt-label">H (Recognised with conditions)</div></div>
+        <div class="opt" data-val="Hpm" onclick="pick(this,'c-anabin')"><div class="opt-dot"></div><div class="opt-label">H± (Partially recognised)</div></div>
+        <div class="opt" data-val="Hminus" onclick="pick(this,'c-anabin')"><div class="opt-dot"></div><div class="opt-label">H− (Not recognised)</div></div>
+      </div>
+    </div>
+
+    <div class="note info" id="c-skip-notice" style="display:none"><div class="note-icon">ℹ️</div><div>No country-specific checks for the selected country. Proceed to Section D.</div></div>
+
+    <div class="sec-actions">
+      <button class="btn btn-ghost" onclick="goTab('B')">← Back</button>
+      <button class="btn btn-primary" id="btn-C" onclick="nextSec('D')" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION D — PG PROFILE ═══ -->
+  <div class="sec-card" id="sec-D">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Section D</div>
+      <div class="sec-title">Post-graduate profile</div>
+      <div class="sec-desc" id="sec-D-desc">Masters and PhD regression rules, post-graduation gap, work experience.</div>
+    </div>
+
+    <div class="note info" id="d-ug-notice" style="display:none"><div class="note-icon">ℹ️</div><div>Masters and PhD checks are not applicable for Bachelor's (UG) applicants — skipped automatically. Only gap and work experience apply.</div></div>
+
+    <div class="q-block hidden" id="qd-14">
+      <div class="q-num">Q14</div>
+      <div class="q-label">Masters degree status</div>
+      <div class="opts" id="d-masters-opts">
+        <div class="opt" data-val="none" onclick="pick(this,'d-masters');onMasters(this.dataset.val)"><div class="opt-dot"></div><div class="opt-label">Never pursued Masters</div></div>
+        <div class="opt" data-val="pursuing" onclick="pick(this,'d-masters');onMasters(this.dataset.val)"><div class="opt-dot"></div><div class="opt-label">Currently pursuing Masters</div></div>
+        <div class="opt" data-val="done" onclick="pick(this,'d-masters');onMasters(this.dataset.val)"><div class="opt-dot"></div><div><div class="opt-label">Masters fully completed</div><div class="opt-sub">Cannot pursue another Masters (PG path)</div></div></div>
+      </div>
+      <div id="note-masters"></div>
+      <div id="blocker-masters" style="display:none"><div class="blocker"><div class="blocker-title">🚫 Ineligible — Hard Stop</div><div class="blocker-body">Learner has already completed a Masters degree. Cannot enroll into a second Masters program.</div></div></div>
+    </div>
+
+    <div class="q-block hidden" id="qd-14_1">
+      <div class="q-num">Q14.1</div>
+      <div class="q-label">Masters CMM / transcript or semester marksheets</div>
+      <div class="opts" id="d-masterdocs-opts">
+        <div class="opt" data-val="yes" onclick="pick(this,'d-masterdocs')"><div class="opt-dot"></div><div class="opt-label">Available — will upload</div></div>
+        <div class="opt" data-val="no" onclick="pick(this,'d-masterdocs')"><div class="opt-dot"></div><div><div class="opt-label">Not yet available</div><div class="opt-sub">Document Submission Undertaking required</div></div></div>
+      </div>
+      ${uploadField('upload-cmm-masters','Masters CMM')}
+      ${uploadField('upload-sem-masters','Masters Semester Marksheets')}
+    </div>
+
+    <div class="q-block hidden" id="qd-15">
+      <div class="q-num">Q15</div>
+      <div class="q-label">Is the learner a PhD holder?</div>
+      <div class="opts" id="d-phd-opts">
+        <div class="opt" data-val="no" onclick="pick(this,'d-phd');onPhd('no')"><div class="opt-dot"></div><div class="opt-label">No — not a PhD holder</div></div>
+        <div class="opt" data-val="yes" onclick="pick(this,'d-phd');onPhd('yes')"><div class="opt-dot"></div><div class="opt-label">Yes — PhD completed</div></div>
+      </div>
+      <div id="blocker-phd" style="display:none"><div class="blocker"><div class="blocker-title">🚫 Ineligible — Hard Stop</div><div class="blocker-body">A PhD holder cannot pursue a Masters degree.</div></div></div>
+    </div>
+
+    <div class="q-block" id="qd-16">
+      <div class="q-num">Q16</div>
+      <div class="q-label-row"><div class="q-label">Any gap between graduation and current date / employment?</div><button class="skip-btn" onclick="skipQ('d-pggap','D')">Skip</button></div>
+      <div class="opts" id="d-pggap-opts">
+        <div class="opt" data-val="no" onclick="pick(this,'d-pggap');onPgGapChange()"><div class="opt-dot"></div><div class="opt-label">No — continuous employment or study</div></div>
+        <div class="opt" data-val="yes" onclick="pick(this,'d-pggap');onPgGapChange()"><div class="opt-dot"></div><div class="opt-label">Yes — gap exists</div></div>
+      </div>
+    </div>
+
+    <div class="q-block" id="qd-16_1">
+      <div class="q-num">Q16.1</div>
+      <div class="q-label-row"><div class="q-label">CV with education and employment timeline available?</div><button class="skip-btn" onclick="skipQ('d-cv','D')">Skip</button></div>
+      <div class="q-hint">Note: if work experience is incomplete, flag for the Validator to apply a manual Work Experience Undertaking (the learner commits to completing the required tenure by a set date — this needs case-specific judgment, not an automatic rule).</div>
+      <div class="opts" id="d-cv-opts">
+        <div class="opt" data-val="yes" onclick="pick(this,'d-cv');onCvChange()"><div class="opt-dot"></div><div class="opt-label">Yes — CV with full timeline ready</div></div>
+        <div class="opt" data-val="no" onclick="pick(this,'d-cv');onCvChange()"><div class="opt-dot"></div><div><div class="opt-label">No / Limited experience</div><div class="opt-sub">Flag for Validator — manual Work Experience Undertaking may apply</div></div></div>
+      </div>
+      <div id="upload-cv-wrap"></div>
+      <div class="ut-tag" data-ukey="work_exp_flag"><span>🔎</span> Flagged for Validator review</div>
+    </div>
+
+    <div class="sec-actions">
+      <button class="btn btn-ghost" onclick="goTab('C')">← Back</button>
+      <button class="btn btn-primary" id="btn-D" onclick="nextSec('E')" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION E — FINANCIAL & VISA ═══ -->
+  <div class="sec-card" id="sec-E">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Section E</div>
+      <div class="sec-title">Financial and visa information</div>
+      <div class="sec-desc">Post-sale Welcome Call checks.</div>
+    </div>
+
+    <div class="ps-banner"><div class="ps-banner-title">Post-sale stage — Welcome Call</div><div class="ps-banner-body">Asked after enrollment. Risk factors flagged here so post-sales isn't starting blind.</div></div>
+
+    <div class="q-block">
+      <div class="q-num">Q18 — Visa risk factors</div>
+      <div class="q-label">Select all visa risk factors that apply</div>
+      <div class="q-hint">Prior visa rejection auto-triggers the Visa Undertaking.</div>
+      <div class="chk-opts" id="e-visa-opts">
+        <div class="chk-opt" data-val="clean" onclick="chkToggle(this,'e-visa','exclusive')"><div class="chk-box"><span class="chk-tick">✓</span></div><div class="opt-label">None of the below — clean visa profile</div></div>
+        <div class="chk-opt" data-val="dependents" onclick="chkToggle(this,'e-visa','regular')"><div class="chk-box"><span class="chk-tick">✓</span></div><div class="opt-label">Has dependents (spouse / children)</div></div>
+        <div class="chk-opt" data-val="rejection" onclick="chkToggle(this,'e-visa','regular')"><div class="chk-box"><span class="chk-tick">✓</span></div><div><div class="opt-label">Prior visa rejection (any country)</div><div class="opt-sub">Auto-triggers Visa Undertaking</div></div></div>
+        <div class="chk-opt" data-val="selffund" onclick="chkToggle(this,'e-visa','regular')"><div class="chk-box"><span class="chk-tick">✓</span></div><div class="opt-label">Self-funding portion unclear</div></div>
+        <div class="chk-opt" data-val="edugap" onclick="chkToggle(this,'e-visa','regular')"><div class="chk-box"><span class="chk-tick">✓</span></div><div class="opt-label">Last education was 6–8+ years ago</div></div>
+      </div>
+      <div id="note-visa"></div>
+      <div class="ut-tag danger" data-ukey="visa"><span>📋</span> Visa Undertaking</div>
+    </div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-block">
+      <div class="q-num">Q19 — Education loan</div>
+      <div class="q-label">Is the learner planning to take a loan for on-campus studies?</div>
+      <div class="opts" id="e-loan-opts">
+        <div class="opt" data-val="no" onclick="pick(this,'e-loan');onLoanChange('no')"><div class="opt-dot"></div><div><div class="opt-label">No — self-funded</div><div class="opt-sub">Self-Funding Undertaking required</div></div></div>
+        <div class="opt" data-val="yes" onclick="pick(this,'e-loan');onLoanChange('yes')"><div class="opt-dot"></div><div class="opt-label">Yes — education loan required</div></div>
+      </div>
+    </div>
+
+    <div class="q-block hidden" id="qe-loan-sub">
+      <div class="note info" style="margin-bottom:14px"><div class="note-icon">ℹ️</div><div>Loan sub-fields feed the post-sales loan assessment.</div></div>
+
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">CIBIL Score (3-digit)<button class="skip-btn" style="margin-left:8px" onclick="fillDummy('e-cibil','740');checkSec('E')">Fill test value</button></div><input class="field" id="e-cibil" type="number" min="300" max="900" placeholder="e.g. 740" oninput="checkSec('E')"/></div>
+
+      <div class="q-block" id="loan-age-display">
+        <div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Learner age (from Section A)</div>
+        <div id="loan-age-readonly" style="font-size:13.5px;padding:9px 0;color:var(--text)">—</div>
+      </div>
+
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">1st year loan tenure</div>
+        <div class="opts" id="e-tenure-opts">
+          <div class="opt" data-val="le24" onclick="pick(this,'e-tenure');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">Up to 24 months</div></div>
+          <div class="opt" data-val="gt24" onclick="pick(this,'e-tenure');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">More than 24 months</div></div>
         </div>
       </div>
 
-      <button class="restart-btn" onclick="restart()">↺ Simulate another learner</button>
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Active loan status</div>
+        <div class="opts" id="e-activeloan-opts">
+          <div class="opt" data-val="none" onclick="pick(this,'e-activeloan');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">No active loans</div></div>
+          <div class="opt" data-val="lt5" onclick="pick(this,'e-activeloan');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">Active loan &lt; ₹5 lakh</div></div>
+          <div class="opt" data-val="gt5" onclick="pick(this,'e-activeloan');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">Active loan &gt; ₹5 lakh</div></div>
+        </div>
+        <div class="ut-tag danger" data-ukey="foreclosure"><span>📋</span> Foreclosure Undertaking</div>
+      </div>
+
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Prior rejection of education loan</div>
+        <div class="opts" id="e-loanrej-opts">
+          <div class="opt" data-val="no" onclick="pick(this,'e-loanrej')"><div class="opt-dot"></div><div class="opt-label">No prior rejection</div></div>
+          <div class="opt" data-val="yes" onclick="pick(this,'e-loanrej')"><div class="opt-dot"></div><div class="opt-label">Yes — prior rejection exists</div></div>
+        </div>
+      </div>
+
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Financial co-applicant (blood relation)</div>
+        <div class="opts" id="e-coapplicant-opts">
+          <div class="opt" data-val="father" onclick="pick(this,'e-coapplicant')"><div class="opt-dot"></div><div class="opt-label">Father</div></div>
+          <div class="opt" data-val="mother" onclick="pick(this,'e-coapplicant')"><div class="opt-dot"></div><div class="opt-label">Mother</div></div>
+          <div class="opt" data-val="sibling" onclick="pick(this,'e-coapplicant')"><div class="opt-dot"></div><div class="opt-label">Brother / Sister</div></div>
+          <div class="opt" data-val="uncle" onclick="pick(this,'e-coapplicant')"><div class="opt-dot"></div><div class="opt-label">Uncle / Aunt / Cousin</div></div>
+          <div class="opt" data-val="none" onclick="pick(this,'e-coapplicant')"><div class="opt-dot"></div><div class="opt-label">No co-applicant</div></div>
+        </div>
+      </div>
+
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Occupation of co-applicant<button class="skip-btn" style="margin-left:8px" onclick="fillDummy('e-cooccupation','Private sector employee');checkSec('E')">Fill test value</button></div><input class="field" id="e-cooccupation" type="text" placeholder="e.g. Government employee" oninput="checkSec('E')"/></div>
+
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Age of co-applicant<button class="skip-btn" style="margin-left:8px" onclick="fillDummy('e-coage','55');onLoanSubChange()">Fill test value</button></div><input class="field" id="e-coage" type="number" min="25" max="75" placeholder="e.g. 52" oninput="onLoanSubChange()"/></div>
+        <div class="ut-tag danger" data-ukey="coapplicant" style="margin-top:-12px;margin-bottom:14px"><span>📋</span> Co-applicant Undertaking</div>
+
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Annual income of co-applicant</div>
+        <div class="opts" id="e-coincome-opts">
+          <div class="opt" data-val="lt5" onclick="pick(this,'e-coincome');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">Less than ₹5 LPA</div></div>
+          <div class="opt" data-val="5to8" onclick="pick(this,'e-coincome');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">₹5 to ₹8 LPA</div></div>
+          <div class="opt" data-val="8to12" onclick="pick(this,'e-coincome');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">₹8 to ₹12 LPA</div></div>
+          <div class="opt" data-val="gt12" onclick="pick(this,'e-coincome');onLoanSubChange()"><div class="opt-dot"></div><div class="opt-label">More than ₹12 LPA</div></div>
+        </div>
+      </div>
+
+      <div class="q-block"><div class="q-label" style="font-size:11.5px;color:var(--muted);margin-bottom:5px">Collateral available?</div>
+        <div class="opts" id="e-collateral-opts">
+          <div class="opt" data-val="yes" onclick="pick(this,'e-collateral')"><div class="opt-dot"></div><div class="opt-label">Yes — property or other collateral</div></div>
+          <div class="opt" data-val="no" onclick="pick(this,'e-collateral')"><div class="opt-dot"></div><div class="opt-label">No collateral</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec-actions">
+      <button class="btn btn-ghost" onclick="goTab('D')">← Back</button>
+      <button class="btn btn-primary" id="btn-E" onclick="nextSec('F')" disabled>Continue →</button>
+    </div>
+  </div>
+
+  <!-- ═══ SECTION F — CLARIFICATION ═══ -->
+  <div class="sec-card" id="sec-F">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Section F</div>
+      <div class="sec-title">Clarification and awareness</div>
+      <div class="sec-desc">Confirm each item has been communicated to the learner.</div>
+    </div>
+
+    <div class="q-num" style="margin-bottom:12px">Q20 — Learner awareness confirmation</div>
+
+    <div class="toggle-wrap" id="tw-ept">
+      <div><div class="toggle-label">Aware of EPT (English Proficiency Test) requirement</div><div class="toggle-sub">All countries · Mandatory</div></div>
+      <div class="t-switch" id="sw-ept" onclick="toggleSw('ept')"><div class="t-knob"></div></div>
+    </div>
+    <div class="toggle-wrap" id="tw-aps">
+      <div><div class="toggle-label">Aware of APS certificate requirement</div><div class="toggle-sub" id="sub-aps">Germany only</div></div>
+      <span class="toggle-na" id="na-aps" style="display:none">N/A</span>
+      <div class="t-switch" id="sw-aps" onclick="toggleSw('aps')"><div class="t-knob"></div></div>
+    </div>
+    <div class="toggle-wrap" id="tw-testas">
+      <div><div class="toggle-label">Aware of TestAS exam requirement</div><div class="toggle-sub" id="sub-testas">Germany · UG only</div></div>
+      <span class="toggle-na" id="na-testas" style="display:none">N/A</span>
+      <div class="t-switch" id="sw-testas" onclick="toggleSw('testas')"><div class="t-knob"></div></div>
+    </div>
+
+    <hr class="q-divider"/>
+    <div style="font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:10px">No-guarantee confirmations</div>
+
+    <div class="toggle-wrap" id="tw-visaguarantee"><div><div class="toggle-label">No visa guarantee — acknowledged</div></div><div class="t-switch" id="sw-visaguarantee" onclick="toggleSw('visaguarantee')"><div class="t-knob"></div></div></div>
+    <div class="toggle-wrap" id="tw-loanguarantee"><div><div class="toggle-label">No loan guarantee — acknowledged</div></div><div class="t-switch" id="sw-loanguarantee" onclick="toggleSw('loanguarantee')"><div class="t-knob"></div></div></div>
+    <div class="toggle-wrap" id="tw-jobguarantee"><div><div class="toggle-label">No job / placement guarantee — acknowledged</div></div><div class="t-switch" id="sw-jobguarantee" onclick="toggleSw('jobguarantee')"><div class="t-knob"></div></div></div>
+
+    <hr class="q-divider"/>
+
+    <div class="q-block">
+      <div class="q-num">Q20 — Intake date</div>
+      <div class="q-label">Target intake</div>
+      <div class="field-row">
+        <select class="field" id="f-intake-month" onchange="checkSec('F')" style="flex:1">
+          <option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option>
+        </select>
+        <select class="field" id="f-intake-year" onchange="checkSec('F')" style="width:100px">
+          <option value="">Year</option><option>2025</option><option>2026</option><option>2027</option><option>2028</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="sec-actions">
+      <button class="btn btn-ghost" onclick="goTab('E')">← Back</button>
+      <button class="btn btn-primary" id="btn-F" onclick="submitCase()" disabled>Submit for review →</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="result-wrap" id="result-wrap"><div id="result-content"></div><button class="restart-btn" onclick="logout()">↺ Start a new case</button></div>
+  `;
+
+  initCounsellorBehaviour();
+}
+</script>
+<script>
+// ════════════════════════════════════════════════════════════
+// SHARED UI HELPERS
+// ════════════════════════════════════════════════════════════
+function pick(el, key) {
+  el.closest('.opts,.chk-opts').querySelectorAll('.opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+  setA(key, el.dataset.val);
+  delete CASE.skippedQuestions[key];
+  checkSec(secOfKey(key));
+  recomputeAutoTags();
+}
+
+function skipQ(key, sec) {
+  CASE.skippedQuestions[key] = true;
+  delete CASE.answers[key];
+  // visually mark the button and clear any selection
+  document.querySelectorAll(`[onclick*="skipQ('${key}'"]`).forEach(btn => btn.classList.toggle('skipped'));
+  const optsBlock = document.querySelector(`#${key}-opts, [id$="${key}-opts"]`);
+  document.querySelectorAll(`.q-block`).forEach(qb => {
+    if (qb.querySelector(`[onclick*="'${key}'"]`)) {
+      qb.querySelectorAll('.opt.sel,.chk-opt.sel').forEach(o=>o.classList.remove('sel'));
+    }
+  });
+  checkSec(sec);
+  recomputeAutoTags();
+}
+
+function secOfKey(k) {
+  if (k.startsWith('a-')) return 'A';
+  if (k.startsWith('b-')) return 'B';
+  if (k.startsWith('c-')) return 'C';
+  if (k.startsWith('d-')) return 'D';
+  if (k.startsWith('e-')) return 'E';
+  if (k.startsWith('f-')) return 'F';
+  return '';
+}
+
+function showEl(id,show) { const el = document.getElementById(id); if (el) el.style.display = show ? '' : 'none'; }
+function showBlock(id,show) { const el = document.getElementById(id); if (el) el.classList.toggle('hidden', !show); }
+function showNote(id, type, text) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!type) { el.innerHTML=''; return; }
+  const icons = {warn:'⚠️',danger:'🚫',ok:'✅',info:'ℹ️'};
+  el.innerHTML = `<div class="note ${type}"><div class="note-icon">${icons[type]||''}</div><div>${text}</div></div>`;
+}
+
+function chkToggle(el, key, mode) {
+  const container = el.closest('.chk-opts');
+  if (mode === 'exclusive') {
+    container.querySelectorAll('.chk-opt').forEach(c=>c.classList.remove('sel'));
+    el.classList.toggle('sel');
+    CASE.answers[key] = el.classList.contains('sel') ? ['clean'] : [];
+  } else {
+    container.querySelector('[data-val="clean"]')?.classList.remove('sel');
+    el.classList.toggle('sel');
+    const vals = [...container.querySelectorAll('.chk-opt.sel')].map(c=>c.dataset.val).filter(v=>v!=='clean');
+    CASE.answers[key] = vals;
+    if (key === 'e-visa') {
+      if (vals.includes('rejection')) showNote('note-visa','danger','Prior visa rejection — Visa Undertaking auto-triggered below. Validator should also review for case-specific risk.');
+      else if (vals.length > 0) showNote('note-visa','warn','Visa risk factor(s) noted. Post-sales team will assess.');
+      else showNote('note-visa',null,'');
+    }
+    if (key === 'a-courses') {
+      if (vals.length > 1) showNote('note-courses','warn','Multiple courses selected — Back-up Option Undertaking auto-triggered using 2nd choice as backup.');
+      else showNote('note-courses',null,'');
+    }
+  }
+  if (!CASE.answers[key] || CASE.answers[key].length === 0) delete CASE.answers[key];
+  checkSec(secOfKey(key));
+  recomputeAutoTags();
+}
+
+// ════════════════════════════════════════════════════════════
+// SECTION NAVIGATION
+// ════════════════════════════════════════════════════════════
+let currentSec = 'A';
+const secOrder = ['A','B','C','D','E','F'];
+
+function goTab(sec) {
+  document.querySelectorAll('.sec-card').forEach(c=>c.classList.remove('visible'));
+  const target = document.getElementById('sec-'+sec);
+  if (target) target.classList.add('visible');
+  document.querySelectorAll('.sec-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+sec)?.classList.add('active');
+  document.getElementById('result-wrap')?.classList.remove('visible');
+  currentSec = sec;
+  updateProgress();
+}
+
+function nextSec(sec) {
+  document.getElementById('tab-'+currentSec)?.classList.add('done');
+  goTab(sec);
+}
+
+function updateProgress() {
+  const idx = secOrder.indexOf(currentSec);
+  const pct = Math.round(((idx)/6)*100);
+  const p = document.getElementById('prog'); if (p) p.style.width = pct+'%';
+  const pl = document.getElementById('prog-label'); if (pl) pl.textContent = `Section ${idx+1} of 6`;
+}
+
+// ════════════════════════════════════════════════════════════
+// SECTION COMPLETION CHECKS
+// ════════════════════════════════════════════════════════════
+function fillAllTestData() {
+  // Section A
+  fillDummy('a-name', 'Rahul Sharma');
+  fillDummy('a-exact-age', '22');
+  onExactAgeChange();
+  document.querySelector('#a-degree-opts [data-val="UG"]')?.click();
+  document.querySelector('#a-country-opts [data-val="australia"]')?.click();
+  setTimeout(() => {
+    document.querySelector('#a-courses-opts .chk-opt[data-val]')?.click();
+  }, 60);
+
+  setTimeout(() => {
+    // Section B
+    fillDummy('b-score10', '78');
+    scoreZone('b-score10','zone10');
+    document.querySelector('#b-twelfth-opts [data-val="yes"]')?.click();
+    setTimeout(() => {
+      fillDummy('b-score12', '72');
+      scoreZone('b-score12','zone12');
+      document.querySelector('#b-ms12-opts [data-val="yes"]')?.click();
+      document.querySelector('#b-lang-opts [data-val="english"]')?.click();
+      fillDummy('b-year12','2022');
+      document.querySelector('#b-gap-opts [data-val="no"]')?.click();
+      document.querySelector('#b-grad-opts [data-val="no"]')?.click();
+      document.querySelector('#b-gtype-opts [data-val="4yr"]')?.click();
+      document.querySelector('#b-gmode-opts [data-val="regular"]')?.click();
+      document.querySelector('#b-gtimeline-opts [data-val="ontime"]')?.click();
+      document.querySelector('#b-sem-opts [data-val="yes"]')?.click();
+      fillDummy('b-cgpa','7.8');
+      document.querySelector('#b-gscale-opts [data-val="cgpa10"]')?.click();
+      document.querySelector('#b-math-opts [data-val="above7"]')?.click();
+      document.querySelector('#b-gradcountry-opts [data-val="india"]')?.click();
+      setTimeout(() => {
+        document.querySelector('#b-naac-opts [data-val="Aplus"]')?.click();
+        checkSec('B');
+      }, 60);
+    }, 60);
+  }, 150);
+
+  setTimeout(() => {
+    // Section C (Australia ITR)
+    document.querySelector('#c-itr-opts [data-val="yes"]')?.click();
+    checkSec('C');
+  }, 400);
+
+  setTimeout(() => {
+    // Section D
+    document.querySelector('#d-pggap-opts [data-val="no"]')?.click();
+    document.querySelector('#d-cv-opts [data-val="yes"]')?.click();
+    checkSec('D');
+  }, 500);
+
+  setTimeout(() => {
+    // Section E
+    document.querySelector('#e-visa-opts [data-val="clean"]')?.click();
+    document.querySelector('#e-loan-opts [data-val="no"]')?.click();
+    checkSec('E');
+  }, 600);
+
+  setTimeout(() => {
+    // Section F
+    toggleSw('ept');
+    toggleSw('visaguarantee');
+    toggleSw('loanguarantee');
+    toggleSw('jobguarantee');
+    const m = document.getElementById('f-intake-month'); if (m) { m.value='January'; }
+    const y = document.getElementById('f-intake-year'); if (y) { y.value='2026'; }
+    checkSec('F');
+  }, 700);
+}
+
+function fillDummy(fieldId, val) {
+  const el = document.getElementById(fieldId);
+  if (!el) return;
+  el.value = val;
+  el.dispatchEvent(new Event('input', {bubbles:true}));
+  delete CASE.skippedQuestions[fieldId];
+}
+
+function checkSec(sec) {
+  let ok = false;
+  if (sec==='A') ok = checkA();
+  if (sec==='B') ok = checkB();
+  if (sec==='C') ok = checkC();
+  if (sec==='D') ok = checkD();
+  if (sec==='E') ok = checkE();
+  if (sec==='F') ok = checkF();
+  const btn = document.getElementById('btn-'+sec);
+  if (btn) btn.disabled = !ok;
+}
+
+function checkA() {
+  const nameEl = document.getElementById('a-name');
+  const ageEl = document.getElementById('a-exact-age');
+  if (!nameEl || !ageEl) return false;
+  return nameEl.value.trim().length > 1 && ageEl.value && A('a-degree') && A('a-country') && (CASE.answers['a-courses']||[]).length > 0;
+}
+
+function checkB() {
+  const skip = CASE.skippedQuestions;
+  const s10 = document.getElementById('b-score10');
+  if (!s10) return false;
+  const score10 = parseFloat(s10.value);
+  if (isNaN(score10) || score10 < 0 || score10 > 100) return false;
+  if (!A('b-twelfth')) return false;
+  const t = A('b-twelfth');
+  if (t !== 'pursuing') {
+    if (!A('b-ms12')) return false;
+    if (!A('b-lang')) return false;
+    const s12 = parseFloat(document.getElementById('b-score12')?.value);
+    if (isNaN(s12) || s12 < 0 || s12 > 100) return false;
+  }
+  if (!skip['b-year12'] && !document.getElementById('b-year12')?.value) return false;
+  if (!A('b-gap')) return false;
+  if (!A('b-grad')) return false;
+  if (!A('b-gtype')) return false;
+  if (!A('b-gmode')) return false;
+  // gtimeline, gscale, math grades are skippable — not required
+  if (!A('b-sem')) return false;
+  if (!document.getElementById('b-cgpa')?.value) return false;
+  if (!A('b-gradcountry')) return false;
+  if (A('b-gradcountry')==='india') {
+    if (!A('b-naac')) return false;
+    if (A('b-naac')==='belowA' || A('b-naac')==='unknown') return false;
+  }
+  return true;
+}
+
+function checkC() {
+  const country = A('a-country');
+  if (country==='australia') return !!A('c-itr');
+  if (country==='germany') return !!A('c-gpa') && !!A('c-anabin');
+  return true;
+}
+
+function checkD() {
+  const deg = A('a-degree');
+  if (deg === 'PG') {
+    if (!A('d-masters')) return false;
+    if (A('d-masters')==='done') return false;
+    if (A('d-phd')==='yes') return false;
+    if (!A('d-phd')) return false;
+  }
+  // d-pggap and d-cv are optional (skippable) — no longer block continuation
+  return true;
+}
+
+function applySectionDVisibility() {
+  const deg = A('a-degree');
+  const isPG = deg === 'PG';
+  showBlock('qd-14', isPG);
+  showBlock('qd-15', isPG);
+  showEl('d-ug-notice', !isPG);
+  document.getElementById('sec-D-desc').textContent = isPG
+    ? 'Masters and PhD regression rules, post-graduation gap, work experience.'
+    : 'Post-graduation gap and work experience (Masters/PhD checks not applicable for Bachelor\'s applicants).';
+  if (!isPG) {
+    showBlock('qd-14_1', false);
+    showEl('blocker-masters', false);
+    showEl('blocker-phd', false);
+  }
+  checkSec('D');
+}
+
+function checkE() {
+  const visaSelected = document.querySelectorAll('#e-visa-opts .chk-opt.sel').length > 0;
+  if (!visaSelected) return false;
+  if (!A('e-loan')) return false;
+  if (A('e-loan')==='yes') {
+    if (!document.getElementById('e-cibil')?.value) return false;
+    if (!A('e-tenure')) return false;
+    if (!A('e-activeloan')) return false;
+    if (!A('e-loanrej')) return false;
+    if (!A('e-coapplicant')) return false;
+    if (!document.getElementById('e-cooccupation')?.value.trim()) return false;
+    if (!document.getElementById('e-coage')?.value) return false;
+    if (!A('e-coincome')) return false;
+    if (!A('e-collateral')) return false;
+  }
+  return true;
+}
+
+function checkF() {
+  const mandatory = ['ept','visaguarantee','loanguarantee','jobguarantee'];
+  for (let id of mandatory) if (!CASE.toggles[id]) return false;
+  const country = A('a-country'), degree = A('a-degree');
+  if (country==='germany' && !CASE.toggles['aps']) return false;
+  if (country==='germany' && degree==='UG' && !CASE.toggles['testas']) return false;
+  if (!document.getElementById('f-intake-month')?.value) return false;
+  if (!document.getElementById('f-intake-year')?.value) return false;
+  return true;
+}
+
+// ════════════════════════════════════════════════════════════
+// REACTIVE CHANGE HANDLERS
+// ════════════════════════════════════════════════════════════
+function onExactAgeChange() {
+  const age = parseInt(document.getElementById('a-exact-age').value);
+  const degree = A('a-degree');
+  if (age) {
+    if ((degree==='UG' && age>30) || (degree==='PG' && age>40) || (!degree && age>40)) {
+      showNote('note-age','warn','Age Undertaking required — high age relative to program is a visa risk factor.');
+      if (age < 18) showNote('note-age','warn','Learner is a minor — Legal Guardian Undertaking also applies. Age Undertaking still uses Self per override rule.');
+    } else if (age < 18) {
+      showNote('note-age','warn','Learner is a minor — Legal Guardian Undertaking applies for academic declarations.');
+    } else {
+      showNote('note-age',null,'');
+    }
+  }
+  // derive age band for backward compat
+  if (age) {
+    setA('a-age', age<18?'below18':age>40?'above40':'18to40');
+  }
+  checkSec('A');
+  recomputeAutoTags();
+}
+
+function onDegreeChange() {
+  const testasNA = !(A('a-country')==='germany' && A('a-degree')==='UG');
+  setToggleNA('testas', testasNA);
+  onExactAgeChange();
+  applySectionDVisibility();
+  renderCoursesList();
+  checkSec('A');
+  recomputeAutoTags();
+}
+
+function onCountryChange() {
+  const c = A('a-country');
+  showBlock('qc-itr', c==='australia');
+  showBlock('qc-gpa', c==='germany');
+  showBlock('qc-anabin', c==='germany');
+  showEl('c-skip-notice', c!=='australia' && c!=='germany');
+  setToggleNA('aps', c!=='germany');
+  setToggleNA('testas', !(c==='germany' && A('a-degree')==='UG'));
+  ['c-itr','c-gpa','c-anabin'].forEach(k=>delete CASE.answers[k]);
+  document.querySelectorAll('#sec-C .opt.sel').forEach(o=>o.classList.remove('sel'));
+  checkSec('C');
+  recomputeAutoTags();
+}
+
+function on12Change() {
+  const t = A('b-twelfth');
+  const isCompleted = (t==='yes' || t==='diploma12');
+  const isDiploma = (t==='diploma');
+  showBlock('qb-6_1', isCompleted || isDiploma);
+  showBlock('qb-6_2', isCompleted || isDiploma);
+  showBlock('qb-6_3', isCompleted || isDiploma);
+  if (t==='diploma') showNote('note-twelfth','warn','Commitment Undertaking required.');
+  else if (t==='pursuing') showNote('note-twelfth','warn','12th Pursuing Undertaking required.');
+  else showNote('note-twelfth',null,'');
+  checkSec('B');
+  recomputeAutoTags();
+}
+
+function on12MsChange() {
+  const wrap = document.getElementById('upload12-wrap');
+  if (A('b-ms12')==='yes') wrap.innerHTML = uploadField('upload-12th','12th Marksheet');
+  else wrap.innerHTML = '';
+  checkSec('B');
+  recomputeAutoTags();
+}
+
+function onGapChange() {
+  if (A('b-gap')==='yes') showNote('note-gap','warn','Gap Justification Undertaking required.');
+  else showNote('note-gap',null,'');
+  checkSec('B');
+  recomputeAutoTags();
+}
+
+function onGradChange() {
+  if (A('b-grad')==='yes') showNote('note-grad','warn',"Bachelor's Pursuing Undertaking required.");
+  else showNote('note-grad',null,'');
+  checkSec('B');
+  recomputeAutoTags();
+}
+
+function onSemChange() {
+  const wrap = document.getElementById('upload-sem-wrap');
+  if (A('b-sem')==='yes') wrap.innerHTML = uploadField('upload-sem-grad','Semester Marksheets');
+  else wrap.innerHTML = '';
+  checkSec('B');
+  recomputeAutoTags();
+}
+
+function onGradCountryChange() {
+  showBlock('qb-13', A('b-gradcountry')==='india');
+  checkSec('B');
+}
+
+function onNaac(val) {
+  const inelig = (val==='belowA' || val==='unknown');
+  showEl('blocker-naac', inelig);
+  if (inelig) showNote('note-naac','danger','NAAC below A or unknown — INELIGIBLE.');
+  else showNote('note-naac','ok','NAAC grade acceptable.');
+  checkSec('B');
+}
+
+function onMasters(val) {
+  const deg = A('a-degree');
+  const inelig = (deg==='PG' && val==='done');
+  showEl('blocker-masters', inelig);
+  showBlock('qd-14_1', val==='pursuing' || val==='done');
+  if (val==='pursuing') showNote('note-masters','warn','Share all available Masters marksheets.');
+  else showNote('note-masters',null,'');
+  checkSec('D');
+  recomputeAutoTags();
+}
+
+function onPhd(val) {
+  showEl('blocker-phd', val==='yes');
+  checkSec('D');
+}
+
+function onPgGapChange() { checkSec('D'); recomputeAutoTags(); }
+
+function onCvChange() {
+  const wrap = document.getElementById('upload-cv-wrap');
+  if (A('d-cv')==='yes') wrap.innerHTML = uploadField('upload-cv','CV');
+  else wrap.innerHTML = '';
+  checkSec('D');
+  recomputeAutoTags();
+}
+
+function onLoanChange(val) {
+  showBlock('qe-loan-sub', val==='yes');
+  if (val==='yes') {
+    const exactAge = parseInt(document.getElementById('a-exact-age')?.value) || parseInt(A('a-exact-age'));
+    const display = document.getElementById('loan-age-readonly');
+    if (display) display.textContent = exactAge ? `${exactAge} years` : 'Not entered in Section A';
+    setA('e-loanage', exactAge && exactAge >= 40 ? 'above40' : 'below40');
+  }
+  checkSec('E');
+  recomputeAutoTags();
+}
+
+function onLoanSubChange() {
+  checkSec('E');
+  recomputeAutoTags();
+}
+
+// ════════════════════════════════════════════════════════════
+// SCORE ZONES
+// ════════════════════════════════════════════════════════════
+const unitMode = {10:'%', 12:'%'};
+function toggleUnit(q) {
+  unitMode[q] = unitMode[q]==='%' ? 'CGPA' : '%';
+  const btn = document.getElementById('toggle'+q);
+  btn.textContent = unitMode[q];
+  btn.classList.toggle('active', unitMode[q]==='%');
+  const inp = document.getElementById('b-score'+q);
+  inp.value = '';
+  inp.placeholder = unitMode[q]==='%' ? 'e.g. 72.0' : 'e.g. 7.2';
+  document.getElementById('zone'+q).className = 'score-zone';
+  document.getElementById('zone'+q).textContent = '';
+}
+
+function scoreZone(inputId, zoneId) {
+  let val = parseFloat(document.getElementById(inputId).value);
+  const q = inputId==='b-score10' ? '10' : '12';
+  if (unitMode[q]==='CGPA') val = val*10;
+  const zone = document.getElementById(zoneId);
+  if (isNaN(val)) { zone.className='score-zone'; zone.textContent=''; checkSec('B'); return; }
+  let cls, msg;
+  if (inputId==='b-score12') {
+    if (val>=65) { cls='zone-green'; msg='✅ Above 65% — happy flow'; }
+    else if (val>=50) { cls='zone-amber'; msg='⚠️ 50–65% — borderline'; }
+    else { cls='zone-red'; msg='🚩 Below 50% — risk flag'; }
+  } else {
+    if (val>=75) { cls='zone-green'; msg='✅ 75%+ — strong profile'; }
+    else if (val>=60) { cls='zone-amber'; msg='⚠️ 60–74% — acceptable'; }
+    else if (val>=50) { cls='zone-amber'; msg='⚠️ 50–59% — borderline'; }
+    else { cls='zone-red'; msg='🚩 Below 50% — risk flag'; }
+  }
+  zone.className = 'score-zone '+cls;
+  zone.textContent = msg;
+  checkSec('B');
+}
+
+// ════════════════════════════════════════════════════════════
+// TOGGLES — Section F
+// ════════════════════════════════════════════════════════════
+function setToggleNA(id, isNA) {
+  CASE.naState[id] = isNA;
+  const wrap = document.getElementById('tw-'+id);
+  const sw = document.getElementById('sw-'+id);
+  const naSpan = document.getElementById('na-'+id);
+  if (!wrap) return;
+  if (isNA) {
+    if (sw) { sw.style.opacity='0.3'; sw.style.pointerEvents='none'; }
+    if (naSpan) naSpan.style.display='';
+    CASE.toggles[id] = true;
+  } else {
+    if (sw) { sw.style.opacity=''; sw.style.pointerEvents=''; }
+    if (naSpan) naSpan.style.display='none';
+  }
+  checkSec('F');
+}
+
+function toggleSw(id) {
+  if (CASE.naState[id]) return;
+  CASE.toggles[id] = !CASE.toggles[id];
+  document.getElementById('sw-'+id).classList.toggle('on', CASE.toggles[id]);
+  document.getElementById('tw-'+id).classList.toggle('on', CASE.toggles[id]);
+  checkSec('F');
+}
+
+// ════════════════════════════════════════════════════════════
+// INIT BEHAVIOUR (called after counsellor view render)
+// ════════════════════════════════════════════════════════════
+function initCounsellorBehaviour() {
+  CASE.naState['aps'] = true;
+  CASE.naState['testas'] = true;
+  setToggleNA('aps', true);
+  setToggleNA('testas', true);
+  document.getElementById('c-skip-notice').style.display='none';
+  applySectionDVisibility();
+  recomputeAutoTags();
+  updateProgress();
+}
+
+// ════════════════════════════════════════════════════════════
+// SUBMIT CASE — counsellor done, hand off to validator/learner
+// ════════════════════════════════════════════════════════════
+function submitCase() {
+  document.querySelectorAll('.sec-card').forEach(c=>c.classList.remove('visible'));
+  const rw = document.getElementById('result-wrap');
+  rw.classList.add('visible');
+  document.getElementById('tab-F')?.classList.add('done');
+  document.getElementById('prog').style.width='100%';
+  document.getElementById('prog-label').textContent='Complete';
+
+  const name = document.getElementById('a-name')?.value || 'Learner';
+  const tagCount = Object.values(CASE.autoTags).filter(Boolean).length;
+
+  document.getElementById('result-content').innerHTML = `
+    <div style="background:var(--green-l);border:1.5px solid var(--green-b);border-radius:10px;padding:24px 28px">
+      <div class="result-head" style="color:var(--green)">✅ Case file submitted</div>
+      <div class="result-sub">${name}'s case has been compiled with ${tagCount} auto-triggered undertaking(s). The Validator can now review uploaded documents and apply any manual undertakings. The Learner can log in to review, edit, and submit with acknowledgements.</div>
+      <div class="result-sect-title">Auto-triggered undertakings</div>
+      <div class="badge-wrap">${Object.keys(CASE.autoTags).filter(k=>CASE.autoTags[k]).map(k=>`<span class="badge a">📋 ${UNDERTAKING_LABEL[k]}</span>`).join('') || '<span class="badge g">✅ None — clean profile</span>'}</div>
     </div>
   `;
 }
+</script>
+<script>
+// ════════════════════════════════════════════════════════════
+// VALIDATOR VIEW
+// ════════════════════════════════════════════════════════════
+const MANUAL_TRIGGERS = [
+  {key:'work_exp', label:'Work Experience Undertaking', sub:'Learner commits to completing required tenure by a set date (not a confirmation — a forward commitment)'},
+  {key:'selffunding', label:'Self-Funding Declaration', sub:'Learner opted for loan but co-applicant fails compliance'},
+  {key:'backup_option_manual', label:'Back-up Option Undertaking (case-specific)', sub:'University entry criteria mismatch beyond auto-detection'},
+  {key:'coapplicant_override', label:'Co-applicant Undertaking (manual override)', sub:'Apply even if numeric thresholds were not met'},
+  {key:'foreclosure_override', label:'Foreclosure Undertaking (manual override)', sub:'Apply even if numeric thresholds were not met'},
+];
 
-function toggleTrail() {
-  const el = document.getElementById('trail');
-  el.classList.toggle('open');
-  document.querySelector('.trail-toggle').textContent = el.classList.contains('open') ? 'Hide trail ↑' : 'View full question trail ↓';
+function renderValidatorView() {
+  document.getElementById('sec-nav').style.display = 'none';
+  document.querySelector('.prog-row').style.display = 'none';
+  document.getElementById('main-layout').style.gridTemplateColumns = '';
+  document.getElementById('main-layout').style.display = 'flex';
+
+  const hasCase = document.getElementById('a-name') !== null || Object.keys(CASE.answers).length > 0;
+
+  const col = document.getElementById('main-col');
+  if (!hasCase) {
+    col.innerHTML = `<div class="sec-card visible"><div class="sec-header"><div class="sec-eyebrow">Validator</div><div class="sec-title">No case file yet</div><div class="sec-desc">A Counsellor needs to submit an eligibility case first. Once submitted, it will appear here for document and information review.</div></div></div>`;
+  } else {
+    col.innerHTML = renderCaseSummaryHTML(true);
+  }
+
+  renderValidatorSidebar();
 }
 
-function restart() {
-  answers = {}; history = []; trail = []; stepCount = 0;
-  currentQ = 'q1';
-  render();
+function renderValidatorSidebar() {
+  let sidebar = document.getElementById('validator-sidebar');
+  if (!sidebar) {
+    sidebar = document.createElement('div');
+    sidebar.className = 'validator-sidebar';
+    sidebar.id = 'validator-sidebar';
+    document.getElementById('main-layout').appendChild(sidebar);
+  }
+
+  const uploadKeys = Object.keys(CASE.uploads);
+  const docRows = uploadKeys.length ? uploadKeys.map(k => {
+    const u = CASE.uploads[k];
+    return `<div class="doc-review-row">
+      <div class="doc-review-name">${u.filename}<br><span style="color:var(--muted);font-size:10px">${k.replace('upload-','').replace(/-/g,' ')}</span></div>
+      <div class="doc-review-btns">
+        <button class="dr-btn correct ${u.status==='correct'?'active':''}" onclick="setDocStatus('${k}','correct')">✓</button>
+        <button class="dr-btn faulty ${u.status==='faulty'?'active':''}" onclick="setDocStatus('${k}','faulty')">✗</button>
+      </div>
+    </div>`;
+  }).join('') : `<div class="vs-empty">No documents uploaded yet</div>`;
+
+  const manualRows = MANUAL_TRIGGERS.map(m => `
+    <div class="manual-trigger-row">
+      <input type="checkbox" class="mt-chk" ${CASE.manualTriggers[m.key]?'checked':''} onchange="toggleManualTrigger('${m.key}')"/>
+      <div class="mt-label">${m.label}<span class="mt-sub">${m.sub}</span></div>
+    </div>
+  `).join('');
+
+  sidebar.innerHTML = `
+    <div class="vs-title">🛡️ Validator panel</div>
+    <div class="vs-sub">Document &amp; Information review — backend admin role</div>
+
+    <div class="vs-section-title">Document review</div>
+    ${docRows}
+
+    <div class="vs-section-title">Manual undertaking triggers</div>
+    ${manualRows}
+
+    <div class="vs-section-title">Case-specific note</div>
+    <textarea class="case-note-area" placeholder="Add any one-off undertaking requirement unique to this case..." oninput="CASE.caseNote=this.value">${CASE.caseNote}</textarea>
+  `;
 }
 
-// ─────────────────────────────────────────────
-// INIT
-// ─────────────────────────────────────────────
-render();
+function refreshValidatorSidebar() {
+  if (document.getElementById('validator-sidebar')) renderValidatorSidebar();
+}
+
+function setDocStatus(key, status) {
+  if (CASE.uploads[key]) CASE.uploads[key].status = status;
+  renderValidatorSidebar();
+  if (document.getElementById('up-'+key)) renderUploadBox(key);
+}
+
+function toggleManualTrigger(key) {
+  CASE.manualTriggers[key] = !CASE.manualTriggers[key];
+}
+</script>
+<script>
+// ════════════════════════════════════════════════════════════
+// CASE SUMMARY — shared between Validator (read-only-ish) and Learner (editable)
+// ════════════════════════════════════════════════════════════
+function lf(label, key, type, editable) {
+  if (CASE.skippedQuestions[key]) return ''; // excluded entirely from final summary
+  const val = type==='array' ? (CASE.answers[key]||[]).join(', ') : (CASE.answers[key]||'');
+  if (!val && !editable) return ''; // also hide genuinely empty non-editable rows
+  if (!editable) {
+    return `<div class="learner-field-row"><div class="lf-label">${label}</div><div class="lf-value">${val||'<span style="color:var(--muted)">—</span>'}</div></div>`;
+  }
+  return `<div class="learner-field-row"><div class="lf-label">${label}</div><div class="lf-value"><input class="lf-input" value="${val}" data-key="${key}" data-type="${type||''}" oninput="updateLearnerField(this)"/></div></div>`;
+}
+
+function updateLearnerField(inputEl) {
+  const key = inputEl.dataset.key;
+  const type = inputEl.dataset.type;
+  if (type === 'array') {
+    CASE.answers[key] = inputEl.value.split(',').map(s=>s.trim()).filter(Boolean);
+  } else {
+    CASE.answers[key] = inputEl.value;
+  }
+}
+
+function renderCaseSummaryHTML(forValidator, editable) {
+  const tagKeys = Object.keys(CASE.autoTags).filter(k=>CASE.autoTags[k]);
+  const fn = editable ? (l,k,t)=>lf(l,k,t,true) : (l,k,t)=>lf(l,k,t,false);
+
+  return `
+  <div class="sec-card visible">
+    <div class="sec-header">
+      <div class="sec-eyebrow">${forValidator?'Validator review':editable?'Learner review':'Case summary'}</div>
+      <div class="sec-title">${A('a-name')||'Learner'}'s eligibility case</div>
+      <div class="sec-desc">${editable?'All fields are editable. Submit when ready.':'Read-only summary. Skipped questions are not shown.'}</div>
+    </div>
+
+    <div class="result-sect-title">Section A — Personal &amp; program</div>
+    ${fn('Full name','a-name')}
+    ${fn('Exact age','a-exact-age')}
+    ${fn('Degree level','a-degree')}
+    ${fn('Target country','a-country')}
+    ${fn('Interested course(s)','a-courses','array')}
+
+    <div class="result-sect-title">Section B — Academic background</div>
+    ${fn('10th score','b-score10')}
+    ${fn('12th completion status','b-twelfth')}
+    ${fn('12th score','b-score12')}
+    ${fn('12th marksheet available','b-ms12')}
+    ${fn('Language medium (12th)','b-lang')}
+    ${fn('Year of 12th completion','b-year12')}
+    ${fn('Academic/professional gap','b-gap')}
+    ${fn('Currently pursuing graduation','b-grad')}
+    ${fn('Graduation degree type','b-gtype')}
+    ${fn('Mode of degree','b-gmode')}
+    ${fn('Timeline of graduation','b-gtimeline')}
+    ${fn('All semester marksheets available','b-sem')}
+    ${fn('Graduation CGPA / %','b-cgpa')}
+    ${fn('Grading scale','b-gscale')}
+    ${fn('Maths/Programming grades','b-math')}
+    ${fn('Graduation completed in India','b-gradcountry')}
+    ${fn('NAAC grade','b-naac')}
+
+    <div class="result-sect-title">Section C — Country-specific checks</div>
+    ${fn('Australia ITR (₹15L/3yr)','c-itr')}
+    ${fn('German GPA','c-gpa')}
+    ${fn('Anabin status','c-anabin')}
+
+    <div class="result-sect-title">Section D — Post-graduate profile</div>
+    ${fn('Masters status','d-masters')}
+    ${fn('Masters docs available','d-masterdocs')}
+    ${fn('PhD holder','d-phd')}
+    ${fn('Post-graduation gap','d-pggap')}
+    ${fn('CV / work experience timeline','d-cv')}
+
+    <div class="result-sect-title">Section E — Financial &amp; visa</div>
+    ${fn('Visa risk factors','e-visa','array')}
+    ${fn('Education loan required','e-loan')}
+    ${fn('CIBIL score','e-cibil')}
+    ${fn('1st year loan tenure','e-tenure')}
+    ${fn('Active loan status','e-activeloan')}
+    ${fn('Prior loan rejection','e-loanrej')}
+    ${fn('Financial co-applicant','e-coapplicant')}
+    ${fn('Co-applicant occupation','e-cooccupation')}
+    ${fn('Co-applicant age','e-coage')}
+    ${fn('Co-applicant income','e-coincome')}
+    ${fn('Collateral available','e-collateral')}
+
+    <div class="result-sect-title">Section F — Clarification</div>
+    ${fn('Intake month','f-intake-month')}
+    ${fn('Intake year','f-intake-year')}
+
+    <div class="result-sect-title">Auto-triggered undertakings (${tagKeys.length})</div>
+    <div class="badge-wrap">${tagKeys.map(k=>`<span class="badge a">📋 ${UNDERTAKING_LABEL[k]||k}</span>`).join('') || '<span class="badge g">None — clean profile</span>'}</div>
+
+    ${editable ? `
+    <div class="result-sect-title">Your email (for undertaking copies)</div>
+    <div class="learner-field-row"><div class="lf-label">Learner email</div><div class="lf-value"><input class="lf-input" id="learner-email-input" placeholder="you@email.com" oninput="CASE.learnerEmail=this.value"/></div><button class="skip-btn" onclick="fillDummy('learner-email-input','learner@example.com');CASE.learnerEmail='learner@example.com'">Fill test value</button></div>
+    <div class="sec-actions">
+      <div style="font-size:11.5px;color:var(--muted)">Submitting opens acknowledgement popups for each undertaking above.</div>
+      <button class="btn btn-primary" onclick="startLearnerSubmit()">Submit application →</button>
+    </div>` : ''}
+  </div>`;
+}
+
+// ════════════════════════════════════════════════════════════
+// LEARNER VIEW
+// ════════════════════════════════════════════════════════════
+function renderLearnerView() {
+  document.getElementById('sec-nav').style.display = 'none';
+  document.querySelector('.prog-row').style.display = 'none';
+  document.getElementById('main-layout').style.display = 'block';
+  document.getElementById('main-layout').style.gridTemplateColumns = '';
+
+  const hasCase = Object.keys(CASE.answers).length > 0;
+  const col = document.getElementById('main-col');
+
+  if (!hasCase) {
+    col.innerHTML = `<div class="sec-card visible"><div class="sec-header"><div class="sec-eyebrow">Learner</div><div class="sec-title">No application found</div><div class="sec-desc">Your counsellor needs to complete the eligibility intake first. Once submitted, your application will appear here for review.</div></div></div>`;
+    return;
+  }
+
+  col.innerHTML = renderCaseSummaryHTML(false, true);
+}
+
+// ════════════════════════════════════════════════════════════
+// MODAL SYSTEM — generic open/close
+// ════════════════════════════════════════════════════════════
+function openModal(html) {
+  document.getElementById('modal-box').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('visible');
+}
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('visible');
+}
+
+// ════════════════════════════════════════════════════════════
+// LEARNER SUBMIT FLOW: sequential undertaking acknowledgement
+// ════════════════════════════════════════════════════════════
+let ackQueue = [];
+let ackIndex = 0;
+
+function startLearnerSubmit() {
+  const emailInput = document.getElementById('learner-email-input');
+  const email = emailInput?.value || CASE.learnerEmail;
+  if (!email || !email.includes('@')) {
+    if (emailInput) {
+      emailInput.style.borderColor = 'var(--red)';
+      let err = document.getElementById('learner-email-err');
+      if (!err) {
+        err = document.createElement('div');
+        err.id = 'learner-email-err';
+        err.className = 'note danger';
+        err.innerHTML = '<div class="note-icon">⚠️</div><div>Please enter a valid email address before submitting.</div>';
+        emailInput.closest('.learner-field-row').after(err);
+      }
+      emailInput.focus();
+    }
+    return;
+  }
+  CASE.learnerEmail = email;
+  document.getElementById('learner-email-err')?.remove();
+
+  ackQueue = Object.keys(CASE.autoTags).filter(k=>CASE.autoTags[k]);
+  ackIndex = 0;
+  if (ackQueue.length === 0) {
+    finishLearnerSubmit();
+    return;
+  }
+  showAckModal();
+}
+
+function fillPlaceholders(text) {
+  const map = {
+    learner_name: A('a-name') || 'the learner',
+    program_name: (CASE.answers['a-courses']||[])[0] || 'the selected program',
+    target_university_name: 'the partner university',
+    target_country: A('a-country') || 'the target country',
+    academic_year: document.getElementById('f-intake-year')?.value || A('f-intake-year') || '2026',
+    month_year_deadline: (document.getElementById('f-intake-month')?.value||'') + ' ' + (document.getElementById('f-intake-year')?.value||''),
+    required_percentage: A('b-naac')==='belowA' ? '60' : '65',
+    class_10_percentage: A('b-score10') || 'N/A',
+    class_10_year: A('b-year12') ? (parseInt(A('b-year12'))-2) : 'N/A',
+    current_percentage: A('b-cgpa') || 'N/A',
+    diploma_course_name: 'the diploma program', diploma_college_name: 'the diploma institution', diploma_years: 'N/A', diploma_backlogs_count: '0', diploma_percentage: A('b-score10')||'N/A',
+    grad_course_name: A('b-gtype') || 'the graduation program', grad_college_name: 'the graduation institution', grad_years: 'N/A', grad_backlogs_count: '0', grad_percentage: A('b-cgpa')||'N/A',
+    backup_course_name: (CASE.answers['a-courses']||[])[1] || 'an alternative program',
+    company_name: 'N/A', designation: 'N/A', employment_duration: 'N/A', required_experience_tenure: '6 months',
+    parent_name: '(to be filled by parent/guardian)',
+  };
+  let out = text;
+  Object.keys(map).forEach(k => { out = out.split('{{'+k+'}}').join(map[k]); });
+  return out;
+}
+
+function showAckModal() {
+  const key = ackQueue[ackIndex];
+  const label = UNDERTAKING_LABEL[key];
+  const text = fillPlaceholders(UNDERTAKING_TEXT[key] || 'Undertaking text not available.');
+
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-eyebrow">Undertaking ${ackIndex+1} of ${ackQueue.length}</div>
+      <div class="modal-title">${label}</div>
+    </div>
+    <div class="modal-body">${text}</div>
+    <div class="modal-foot">
+      <label class="modal-chk-row"><input type="checkbox" id="ack-chk"/> I have read and agree to this undertaking</label>
+      <button class="btn btn-primary btn-sm" id="ack-btn" onclick="confirmAck('${key}')" disabled>Acknowledge &amp; continue</button>
+    </div>
+  `);
+  document.getElementById('ack-chk').addEventListener('change', function() {
+    document.getElementById('ack-btn').disabled = !this.checked;
+  });
+}
+
+function confirmAck(key) {
+  CASE.learnerAcknowledged[key] = true;
+  ackIndex++;
+  if (ackIndex < ackQueue.length) {
+    showAckModal();
+  } else {
+    closeModal();
+    const exactAge = parseInt(document.getElementById('a-exact-age')?.value) || parseInt(A('a-exact-age'));
+    if (exactAge && exactAge < 18) {
+      showParentEmailModal();
+    } else {
+      finishLearnerSubmit();
+    }
+  }
+}
+
+function showParentEmailModal() {
+  openModal(`
+    <div class="modal-head">
+      <div class="modal-eyebrow">Minor applicant</div>
+      <div class="modal-title">Parent / Guardian email required</div>
+    </div>
+    <div class="modal-body">Since the learner is below 18, all acknowledged undertakings must also be sent to a parent or legal guardian for their records and consent.</div>
+    <div class="modal-input-row">
+      <label>Parent / Guardian email address</label>
+      <input class="field" id="parent-email-input" placeholder="parent@email.com"/>
+      <div id="parent-email-err" class="note danger" style="display:none;margin-top:8px"><div class="note-icon">⚠️</div><div>Please enter a valid email address.</div></div>
+    </div>
+    <div class="modal-foot">
+      <div></div>
+      <button class="btn btn-primary btn-sm" onclick="confirmParentEmail()">Send &amp; finish submission</button>
+    </div>
+  `);
+}
+
+function confirmParentEmail() {
+  const val = document.getElementById('parent-email-input').value;
+  const errEl = document.getElementById('parent-email-err');
+  if (!val || !val.includes('@')) {
+    if (errEl) errEl.style.display = 'block';
+    document.getElementById('parent-email-input').style.borderColor = 'var(--red)';
+    return;
+  }
+  CASE.parentEmail = val;
+  closeModal();
+  finishLearnerSubmit();
+}
+
+function finishLearnerSubmit() {
+  const name = A('a-name') || 'Learner';
+  const tagKeys = Object.keys(CASE.autoTags).filter(k=>CASE.autoTags[k]);
+  const col = document.getElementById('main-col');
+  col.innerHTML = `
+  <div class="sec-card visible">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Submitted</div>
+      <div class="sec-title">✅ Application submitted successfully</div>
+      <div class="sec-desc">Thank you, ${name}. Your application and ${tagKeys.length} acknowledged undertaking(s) have been recorded.</div>
+    </div>
+    <div class="note ok"><div class="note-icon">📧</div><div>Undertaking copies sent to: <strong>${CASE.learnerEmail}</strong>${CASE.parentEmail?` and parent/guardian: <strong>${CASE.parentEmail}</strong>`:''} (simulated — no real email is sent in this tool).</div></div>
+    <div class="result-sect-title">Acknowledged undertakings</div>
+    <div class="badge-wrap">${tagKeys.map(k=>`<span class="badge g">✅ ${UNDERTAKING_LABEL[k]}</span>`).join('') || '<span class="badge g">None required</span>'}</div>
+    <div class="sec-actions">
+      <button class="btn btn-ghost" onclick="logout()">← Back to login</button>
+      <button class="btn btn-primary" onclick="showDocumentPreview()">View Dynamic Master Undertaking document →</button>
+    </div>
+  </div>
+  `;
+}
+</script>
+<script>
+// ════════════════════════════════════════════════════════════
+// DYNAMIC MASTER UNDERTAKING — DOCUMENT ASSEMBLER
+// ════════════════════════════════════════════════════════════
+function showDocumentPreview() {
+  const name = A('a-name') || 'Learner';
+  const tagKeys = Object.keys(CASE.autoTags).filter(k=>CASE.autoTags[k]);
+  const exactAge = parseInt(A('a-exact-age')) || 0;
+  const program = (CASE.answers['a-courses']||[])[0] || 'the selected program';
+  const university = 'the partner university';
+  const today = new Date().toLocaleDateString('en-IN', {day:'2-digit',month:'long',year:'numeric'});
+  const appId = 'UGA-' + Math.floor(100000+Math.random()*900000);
+
+  let sectionsHtml = '';
+
+  if (tagKeys.includes('age')) {
+    sectionsHtml += `<h3>Section A — Age Profile Acknowledgement</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.age).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('twelfth_parent')) {
+    sectionsHtml += `<h3>Section B2 — 12th Pursuing/Pass: Parent/Guardian Consent</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.twelfth_parent).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  } else if (tagKeys.includes('twelfth_self')) {
+    sectionsHtml += `<h3>Section B1 — 12th Pursuing/Pass Declaration (Self)</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.twelfth_self).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('docs_backlogs') || tagKeys.includes('semester_docs')) {
+    sectionsHtml += `<h3>Section C — Documents Submission &amp; Backlogs Declaration</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.docs_backlogs).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('bachelors_pursuing')) {
+    sectionsHtml += `<h3>Section D — Bachelor's Pursuing Undertaking</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.bachelors_pursuing).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('visa')) {
+    sectionsHtml += `<h3>Section E — Prior Visa Rejection Acknowledgement</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.visa).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (CASE.manualTriggers['work_exp']) {
+    sectionsHtml += `<h3>Section F — Work Experience Commitment</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.work_exp).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('backup_option')) {
+    sectionsHtml += `<h3>Section G — Alternative / Back-up University Acknowledgement</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.backup_option).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('gap')) {
+    sectionsHtml += `<h3>Gap Justification Undertaking</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.gap).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('itr')) {
+    sectionsHtml += `<h3>ITR / Income Proof Undertaking</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.itr).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('docs_submission_12th')) {
+    sectionsHtml += `<h3>Document Submission Undertaking — 12th Marksheet</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.docs_submission_12th).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('coapplicant')) {
+    sectionsHtml += `<h3>Co-applicant Undertaking</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.coapplicant).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  if (tagKeys.includes('foreclosure')) {
+    sectionsHtml += `<h3>Foreclosure Undertaking</h3><p>${fillPlaceholders(UNDERTAKING_TEXT.foreclosure).replace(/\n/g,'<br>')}</p><hr class="dp-divider"/>`;
+  }
+  // Manual triggers from validator (excluding work_exp, already rendered above with full undertaking text)
+  const manualActive = MANUAL_TRIGGERS.filter(m => CASE.manualTriggers[m.key] && m.key !== 'work_exp');
+  manualActive.forEach(m => {
+    sectionsHtml += `<h3>${m.label} (Validator-applied)</h3><p>${m.sub}. This undertaking was manually applied by the Validator during document and information review.</p><hr class="dp-divider"/>`;
+  });
+  if (CASE.caseNote && CASE.caseNote.trim()) {
+    sectionsHtml += `<h3>Case-Specific Note (Validator)</h3><p>${CASE.caseNote}</p><hr class="dp-divider"/>`;
+  }
+
+  if (!sectionsHtml) {
+    sectionsHtml = `<p style="color:var(--green)">No undertaking clauses were triggered for this case. This learner has a clean happy-flow profile.</p>`;
+  }
+
+  const exactAgeIsMinor = exactAge && exactAge < 18;
+
+  const docHtml = `
+  <div class="doc-preview" id="doc-preview-content">
+    <div class="dp-header">
+      <h2>UNDERTAKING &amp; DECLARATION</h2>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px">Date: ${today} &nbsp;|&nbsp; Application ID: ${appId}</div>
+    </div>
+    <p><strong>Learner Name:</strong> ${name}<br>
+    <strong>Target Program:</strong> ${program} | ${university}<br>
+    <strong>Target Country:</strong> ${A('a-country')||'—'}</p>
+
+    <p style="margin-top:14px">Dear ${name},</p>
+    <p>Thank you for your interest in ${program} offered by ${university} and upGrad Abroad. While we encourage your enrollment, this document serves to formally acknowledge and confirm critical compliance, profile, and academic benchmarks required for your onboarding.</p>
+    <p>Please review and acknowledge the relevant clauses pertaining to your application profile detailed below:</p>
+    <hr class="dp-divider"/>
+
+    ${sectionsHtml}
+
+    <h3>General Terms of Admission Cancellation &amp; Refund Policy</h3>
+    <p>I hereby agree and confirm that if the program-specific eligibility criteria are not met, or if any discrepancies, inaccuracies, or misrepresentations are discovered between my application details and the verified uploaded documents, my admission may be cancelled at any stage by upGrad Abroad or the partner University. In such scenarios, the related certificate, diploma, or degree will not be issued, and any amounts paid towards the Total Program Fee will be strictly non-refundable.</p>
+
+    <hr class="dp-divider"/>
+    <p><strong>Acknowledged and Accepted:</strong></p>
+    <p>Learner Signature / Email Confirmation: ${CASE.learnerEmail || '___________________'}<br>Date: ${today}</p>
+    ${exactAgeIsMinor ? `<p style="margin-top:10px"><strong>(Required — Learner Age Below 18)</strong><br>Parent/Guardian Email: ${CASE.parentEmail || '___________________'}<br>Parent/Guardian Signature: ___________________</p>` : ''}
+  </div>`;
+
+  const col = document.getElementById('main-col');
+  col.innerHTML = `
+  <div class="sec-card visible">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Dynamic Master Undertaking</div>
+      <div class="sec-title">Document preview</div>
+      <div class="sec-desc">Assembled from all triggered undertaking sections for this case. ${manualActive.length || CASE.caseNote ? 'Includes Validator-applied items.' : ''}</div>
+    </div>
+    ${docHtml}
+    <div class="sec-actions">
+      <button class="btn btn-ghost" onclick="logout()">← Back to login</button>
+      <button class="btn btn-primary" onclick="downloadDocAsText()">⬇ Download as text file</button>
+    </div>
+  </div>
+  `;
+}
+
+function downloadDocAsText() {
+  const content = document.getElementById('doc-preview-content').innerText;
+  const blob = new Blob([content], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'Dynamic_Master_Undertaking_' + (A('a-name')||'learner').replace(/\s+/g,'_') + '.txt';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
 </script>
 </body>
 </html>
